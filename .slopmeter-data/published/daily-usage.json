@@ -2,7 +2,7 @@
   "version": "2026-03-03",
   "start": "2025-07-11",
   "end": "2026-12-02",
-  "updatedAt": "2026-12-02T03:33:00.506Z",
+  "updatedAt": "2026-12-02T09:28:59.904Z",
   "providers": [
     {
       "provider": "codex",
@@ -9621,30 +9621,30 @@
         "mostUsedModel": {
           "name": "gpt-6.1-terra",
           "tokens": {
-            "input": 3576383908,
-            "output": 3940778,
+            "input": 3590615595,
+            "output": 3967520,
             "cache": {
-              "input": 3477472896,
+              "input": 3490033024,
               "output": 0
             },
-            "total": 3580324686
+            "total": 3594583115
           }
         },
         "recentMostUsedModel": {
           "name": "gpt-6.1-terra",
           "tokens": {
-            "input": 3049275377,
-            "output": 3261855,
+            "input": 3063507064,
+            "output": 3288597,
             "cache": {
-              "input": 2979667712,
+              "input": 2992227840,
               "output": 0
             },
-            "total": 3052537232
+            "total": 3066795661
           }
         },
         "streaks": {
-          "longest": 48,
-          "current": 48
+          "longest": 49,
+          "current": 49
         }
       },
       "daily": [
@@ -10976,6 +10976,31 @@
                   "output": 0
                 },
                 "total": 83543549
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "input": 14231687,
+          "output": 26742,
+          "cache": {
+            "input": 12560128,
+            "output": 0
+          },
+          "total": 14258429,
+          "displayValue": 14258429,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 14231687,
+                "output": 26742,
+                "cache": {
+                  "input": 12560128,
+                  "output": 0
+                },
+                "total": 14258429
               }
             }
           ]
@@ -15764,15 +15789,15 @@
           }
         },
         "recentMostUsedModel": {
-          "name": "zai-glm-5-3",
+          "name": "gpt-6.2-astra-fast",
           "tokens": {
-            "input": 993176285,
-            "output": 544978,
+            "input": 996172449,
+            "output": 1440909,
             "cache": {
-              "input": 785283008,
+              "input": 910560384,
               "output": 0
             },
-            "total": 993721263
+            "total": 997613358
           }
         },
         "streaks": {
@@ -25850,25 +25875,25 @@
         },
         {
           "date": "2026-12-02",
-          "input": 37946769,
-          "output": 43582,
+          "input": 100493408,
+          "output": 156103,
           "cache": {
-            "input": 37818112,
+            "input": 99783936,
             "output": 0
           },
-          "total": 37990351,
-          "displayValue": 37990351,
+          "total": 100649511,
+          "displayValue": 100649511,
           "breakdown": [
             {
               "name": "gpt-6.2-astra-fast",
               "tokens": {
-                "input": 37946769,
-                "output": 43582,
+                "input": 100493408,
+                "output": 156103,
                 "cache": {
-                  "input": 37818112,
+                  "input": 99783936,
                   "output": 0
                 },
-                "total": 37990351
+                "total": 100649511
               }
             }
           ]
@@ -25881,25 +25906,25 @@
         "mostUsedModel": {
           "name": "claude-opus-5-5",
           "tokens": {
-            "input": 9128358819,
-            "output": 148622146,
+            "input": 9184046079,
+            "output": 150566112,
             "cache": {
-              "input": 9127606381,
-              "output": 130804983
+              "input": 9183293259,
+              "output": 132671176
             },
-            "total": 9276980965
+            "total": 9334612191
           }
         },
         "recentMostUsedModel": {
           "name": "claude-opus-5-5",
           "tokens": {
-            "input": 5330777081,
-            "output": 76335036,
+            "input": 5386464341,
+            "output": 78279002,
             "cache": {
-              "input": 5330747773,
-              "output": 66636408
+              "input": 5386434651,
+              "output": 68502601
             },
-            "total": 5407112117
+            "total": 5464743343
           }
         },
         "streaks": {
@@ -28842,25 +28867,25 @@
         },
         {
           "date": "2026-12-02",
-          "input": 21928345,
-          "output": 1385229,
+          "input": 77615605,
+          "output": 3329195,
           "cache": {
-            "input": 21928137,
-            "output": 1347458
+            "input": 77615015,
+            "output": 3213651
           },
-          "total": 23313574,
-          "displayValue": 23313574,
+          "total": 80944800,
+          "displayValue": 80944800,
           "breakdown": [
             {
               "name": "claude-opus-5-5",
               "tokens": {
-                "input": 21928345,
-                "output": 1385229,
+                "input": 77615605,
+                "output": 3329195,
                 "cache": {
-                  "input": 21928137,
-                  "output": 1347458
+                  "input": 77615015,
+                  "output": 3213651
                 },
-                "total": 23313574
+                "total": 80944800
               }
             }
           ]
