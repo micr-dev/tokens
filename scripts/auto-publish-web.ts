@@ -39,7 +39,12 @@ const GIT_AUTHOR_EMAIL = "contact@micr.dev";
 // Every step is bounded so a hung child (ssh, git, build) fails the run
 // instead of leaving the oneshot "activating" forever, which blocks every
 // later timer tick.
-const STEP_TIMEOUT_MS = 15 * 60 * 1000;
+// The publish scan duration scales with local history size; slow machines can
+// raise it with AUTO_PUBLISH_STEP_TIMEOUT_MS.
+const STEP_TIMEOUT_MS = getPositiveIntegerEnv(
+  "AUTO_PUBLISH_STEP_TIMEOUT_MS",
+  15 * 60 * 1000,
+);
 
 interface RunSummary {
   ranAt: string;
@@ -53,6 +58,13 @@ interface RunSummary {
 }
 
 let stage = "start";
+
+function getPositiveIntegerEnv(name: string, fallback: number) {
+  const raw = process.env[name]?.trim();
+  if (!raw) return fallback;
+  const parsed = Number.parseInt(raw, 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
 
 function runCommand(command: string, args: string[], env?: NodeJS.ProcessEnv) {
   const result = spawnSync(command, args, {
