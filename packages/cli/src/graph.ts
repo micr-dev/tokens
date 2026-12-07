@@ -3,7 +3,7 @@ import type { DailyUsage, Insights, ModelUsage } from "./interfaces";
 import type { ProviderId } from "./lib/interfaces";
 import { formatLocalDate } from "./lib/utils";
 
-type HeatmapThemeId = ProviderId | "t3" | "decepticon" | "all";
+type HeatmapThemeId = ProviderId | "t3" | "other" | "all";
 
 interface HeatmapTheme {
   title: string;
@@ -302,11 +302,11 @@ export const heatmapThemes: Record<HeatmapThemeId, HeatmapTheme> = {
       ],
     },
   },
-  // One-time record of the Nov 28 - Dec 2 2026 Decepticon source-review hunt
-  // fleet (~32 cloud VMs). Estimated from supervisor telemetry; see
-  // .slopmeter-data/imports/decepticon-history.json.
-  decepticon: {
-    title: "Decepticon Hunts",
+  // One-time record of usage from tools without their own scanner:
+  // the Nov 28 - Dec 2 2026 Decepticon source-review hunt fleet (estimates)
+  // and the Oct 30 - Nov 9 2026 Beale bounty hunts (exact session data).
+  other: {
+    title: "Other",
     colors: {
       light: [
         "#f5f3ff", // very light violet

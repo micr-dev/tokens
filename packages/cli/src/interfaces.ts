@@ -12,7 +12,7 @@ export type UsageProviderId =
   | "hermes"
   | "helios"
   | "t3"
-  | "decepticon"
+  | "other"
   | "all";
 
 export interface UsageSummary {

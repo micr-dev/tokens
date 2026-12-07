@@ -1,0 +1,481 @@
+{
+ "version": "2026-03-03",
+ "start": "2026-10-30",
+ "end": "2026-12-02",
+ "providers": [
+  {
+   "provider": "other",
+   "daily": [
+    {
+     "date": "2026-10-30",
+     "input": 2436099,
+     "output": 188925,
+     "cache": {
+      "input": 16412480,
+      "output": 0
+     },
+     "total": 19037504,
+     "displayValue": 19037504,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 [beale]",
+       "tokens": {
+        "input": 2410753,
+        "output": 188538,
+        "cache": {
+         "input": 16387968,
+         "output": 0
+        },
+        "total": 18987259
+       }
+      },
+      {
+       "name": "zai-glm-5-3 [beale]",
+       "tokens": {
+        "input": 25346,
+        "output": 387,
+        "cache": {
+         "input": 24512,
+         "output": 0
+        },
+        "total": 50245
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-10-31",
+     "input": 28422881,
+     "output": 2902142,
+     "cache": {
+      "input": 917658880,
+      "output": 0
+     },
+     "total": 948983903,
+     "displayValue": 948983903,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 [beale]",
+       "tokens": {
+        "input": 17307949,
+        "output": 2039094,
+        "cache": {
+         "input": 843711360,
+         "output": 0
+        },
+        "total": 863058403
+       }
+      },
+      {
+       "name": "gpt-5.6-sol [beale]",
+       "tokens": {
+        "input": 9395678,
+        "output": 713860,
+        "cache": {
+         "input": 67651712,
+         "output": 0
+        },
+        "total": 77761250
+       }
+      },
+      {
+       "name": "grok-4.6 [beale]",
+       "tokens": {
+        "input": 1719254,
+        "output": 149188,
+        "cache": {
+         "input": 6295808,
+         "output": 0
+        },
+        "total": 8164250
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-01",
+     "input": 122166762,
+     "output": 3061576,
+     "cache": {
+      "input": 1057481600,
+      "output": 0
+     },
+     "total": 1182709938,
+     "displayValue": 1182709938,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 [beale]",
+       "tokens": {
+        "input": 32005008,
+        "output": 2204050,
+        "cache": {
+         "input": 980298368,
+         "output": 0
+        },
+        "total": 1014507426
+       }
+      },
+      {
+       "name": "gpt-5.6-sol [beale]",
+       "tokens": {
+        "input": 7492525,
+        "output": 495261,
+        "cache": {
+         "input": 57671808,
+         "output": 0
+        },
+        "total": 65659594
+       }
+      },
+      {
+       "name": "grok-4.6 [beale]",
+       "tokens": {
+        "input": 1334021,
+        "output": 123400,
+        "cache": {
+         "input": 9599232,
+         "output": 0
+        },
+        "total": 11056653
+       }
+      },
+      {
+       "name": "mistral-vibe-cli-latest [beale]",
+       "tokens": {
+        "input": 81335208,
+        "output": 238865,
+        "cache": {
+         "input": 9912192,
+         "output": 0
+        },
+        "total": 91486265
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "input": 77711862,
+     "output": 7942836,
+     "cache": {
+      "input": 1884082944,
+      "output": 0
+     },
+     "total": 1969737642,
+     "displayValue": 1969737642,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 [beale]",
+       "tokens": {
+        "input": 74014193,
+        "output": 7616061,
+        "cache": {
+         "input": 1845519104,
+         "output": 0
+        },
+        "total": 1927149358
+       }
+      },
+      {
+       "name": "gpt-5.6-sol [beale]",
+       "tokens": {
+        "input": 2449998,
+        "output": 195967,
+        "cache": {
+         "input": 29202944,
+         "output": 0
+        },
+        "total": 31848909
+       }
+      },
+      {
+       "name": "grok-4.6 [beale]",
+       "tokens": {
+        "input": 1247671,
+        "output": 130808,
+        "cache": {
+         "input": 9360896,
+         "output": 0
+        },
+        "total": 10739375
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-03",
+     "input": 101935608,
+     "output": 7547355,
+     "cache": {
+      "input": 909495296,
+      "output": 0
+     },
+     "total": 1018978259,
+     "displayValue": 1018978259,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 [beale]",
+       "tokens": {
+        "input": 82560783,
+        "output": 6229991,
+        "cache": {
+         "input": 771717120,
+         "output": 0
+        },
+        "total": 860507894
+       }
+      },
+      {
+       "name": "gpt-5.6-sol [beale]",
+       "tokens": {
+        "input": 7884268,
+        "output": 634503,
+        "cache": {
+         "input": 82070912,
+         "output": 0
+        },
+        "total": 90589683
+       }
+      },
+      {
+       "name": "grok-4.6 [beale]",
+       "tokens": {
+        "input": 11490557,
+        "output": 682861,
+        "cache": {
+         "input": 55707264,
+         "output": 0
+        },
+        "total": 67880682
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-04",
+     "input": 97873313,
+     "output": 7734138,
+     "cache": {
+      "input": 909628032,
+      "output": 0
+     },
+     "total": 1015235483,
+     "displayValue": 1015235483,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 [beale]",
+       "tokens": {
+        "input": 95190426,
+        "output": 7592663,
+        "cache": {
+         "input": 890182400,
+         "output": 0
+        },
+        "total": 992965489
+       }
+      },
+      {
+       "name": "gpt-5.6-sol [beale]",
+       "tokens": {
+        "input": 2682887,
+        "output": 141475,
+        "cache": {
+         "input": 19445632,
+         "output": 0
+        },
+        "total": 22269994
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-08",
+     "input": 10328218,
+     "output": 732770,
+     "cache": {
+      "input": 85583488,
+      "output": 0
+     },
+     "total": 96644476,
+     "displayValue": 96644476,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 [beale]",
+       "tokens": {
+        "input": 10328218,
+        "output": 732770,
+        "cache": {
+         "input": 85583488,
+         "output": 0
+        },
+        "total": 96644476
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-09",
+     "input": 21674168,
+     "output": 831465,
+     "cache": {
+      "input": 108254848,
+      "output": 0
+     },
+     "total": 130760481,
+     "displayValue": 130760481,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 [beale]",
+       "tokens": {
+        "input": 21674168,
+        "output": 831465,
+        "cache": {
+         "input": 108254848,
+         "output": 0
+        },
+        "total": 130760481
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "input": 30191616,
+     "output": 7547904,
+     "cache": {
+      "input": 339655680,
+      "output": 0
+     },
+     "total": 377395200,
+     "displayValue": 377395200,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 (est.)",
+       "tokens": {
+        "input": 30191616,
+        "output": 7547904,
+        "cache": {
+         "input": 339655680,
+         "output": 0
+        },
+        "total": 377395200
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "input": 215550720,
+     "output": 53887680,
+     "cache": {
+      "input": 2424945600,
+      "output": 0
+     },
+     "total": 2694384000,
+     "displayValue": 2694384000,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 (est.)",
+       "tokens": {
+        "input": 215550720,
+        "output": 53887680,
+        "cache": {
+         "input": 2424945600,
+         "output": 0
+        },
+        "total": 2694384000
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "input": 219469823,
+     "output": 54867455,
+     "cache": {
+      "input": 2469035519,
+      "output": 0
+     },
+     "total": 2743372797,
+     "displayValue": 2743372797,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 (est.)",
+       "tokens": {
+        "input": 184354652,
+        "output": 46088663,
+        "cache": {
+         "input": 2073989836,
+         "output": 0
+        },
+        "total": 2304433151
+       }
+      },
+      {
+       "name": "zai-glm-5-3 (est.)",
+       "tokens": {
+        "input": 35115171,
+        "output": 8778792,
+        "cache": {
+         "input": 395045683,
+         "output": 0
+        },
+        "total": 438939646
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "input": 103783680,
+     "output": 25945920,
+     "cache": {
+      "input": 1167566400,
+      "output": 0
+     },
+     "total": 1297296000,
+     "displayValue": 1297296000,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 (est.)",
+       "tokens": {
+        "input": 103783680,
+        "output": 25945920,
+        "cache": {
+         "input": 1167566400,
+         "output": 0
+        },
+        "total": 1297296000
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "input": 483840,
+     "output": 120960,
+     "cache": {
+      "input": 5443200,
+      "output": 0
+     },
+     "total": 6048000,
+     "displayValue": 6048000,
+     "breakdown": [
+      {
+       "name": "deepseek-v4-1-flash-1017 (est.)",
+       "tokens": {
+        "input": 483840,
+        "output": 120960,
+        "cache": {
+         "input": 5443200,
+         "output": 0
+        },
+        "total": 6048000
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
