@@ -28,6 +28,7 @@ import type {
 } from "../../cli/src/interfaces";
 import { writePublishedCostArtifact } from "./lib/cost-analysis";
 import { syncPublishedArtifactsToGitBackupRepo } from "./lib/git-backup";
+import { loadDecepticonSummary } from "./lib/decepticon";
 import { loadT3PublishedSummary } from "./lib/t3-chat";
 
 const DEFAULT_IMPORT_PATH = ".slopmeter-data/imports/windows-history.json";
@@ -63,6 +64,7 @@ export const WEB_PROVIDER_ORDER = [
   "gemini",
   "cursor",
   "helios",
+  "decepticon",
 ] as const;
 
 function getDateWindow() {
@@ -566,6 +568,7 @@ export function mergePublishedUsagePayloads({
   opencodeDailyRecoveryPayload,
   hostedPayload,
   t3Summary,
+  decepticonSummaryInput,
   updatedAt,
 }: {
   currentPayload: JsonExportPayload;
@@ -573,6 +576,7 @@ export function mergePublishedUsagePayloads({
   opencodeDailyRecoveryPayload: JsonExportPayload | null;
   hostedPayload: PublishedUsagePayload | null;
   t3Summary: JsonUsageSummary | null;
+  decepticonSummaryInput?: JsonUsageSummary | null;
   updatedAt?: Date;
 }): PublishedUsagePayload {
   // Fold gemini into agy in the RAW current payload BEFORE merging with
@@ -617,6 +621,21 @@ export function mergePublishedUsagePayloads({
     }
   }
 
+  // Decepticon hunts: one-time estimated import (Nov 28 - Dec 2, 2026).
+  // Appended after the merge like T3 so the hosted date-key filter can
+  // never drop it, with the same hosted fallback if the import file moves.
+  const hostedDecepticon = hostedPayload?.providers.find(
+    (provider) => provider.provider === "decepticon",
+  );
+  const decepticonProvider = decepticonSummaryInput ?? hostedDecepticon;
+
+  if (decepticonProvider) {
+    mergedPayload.providers = sortPublishedProviders([
+      ...mergedPayload.providers,
+      decepticonProvider,
+    ]);
+  }
+
   return sanitizePublishedPayload(mergedPayload);
 }
 
@@ -646,6 +665,15 @@ async function main() {
     process.env.SLOPMETER_WEB_T3_IMPORT_PATH?.trim()
       ? process.env.SLOPMETER_WEB_T3_IMPORT_PATH.trim()
       : resolveHomePath(DEFAULT_T3_IMPORT_PATH),
+  );
+  // One-time Decepticon hunts estimate, tracked in the repo so every
+  // publishing machine sees the same rows without extra state.
+  const decepticonImportPath = resolve(
+    process.env.SLOPMETER_WEB_DECEPTICON_IMPORT_PATH?.trim()
+      ? process.env.SLOPMETER_WEB_DECEPTICON_IMPORT_PATH.trim()
+      : resolveRepoPath(
+          ".slopmeter-data/published/decepticon-history.json",
+        ),
   );
   const opencodeRecoveryImportPath = resolve(
     process.env.SLOPMETER_WEB_OPENCODE_RECOVERY_IMPORT_PATH?.trim()
@@ -699,6 +727,9 @@ async function main() {
     (await readHostedPayload()) ??
     readExistingPublishedPayload(localOutputPath);
   const t3Summary = await loadT3PublishedSummary(t3ImportPath, start, end);
+  const decepticonSummary = await loadDecepticonSummary(
+    decepticonImportPath,
+  );
   const opencodeRecoverySummary = await loadT3PublishedSummary(
     opencodeRecoveryImportPath,
     start,
@@ -718,6 +749,7 @@ async function main() {
     opencodeDailyRecoveryPayload,
     hostedPayload,
     t3Summary,
+    decepticonSummaryInput: decepticonSummary,
     updatedAt: publishTimestamp,
   });
   const svg = renderPublishedSvg(mergedPayload);

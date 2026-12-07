@@ -3,6 +3,7 @@ import type {
   JsonDailyUsage,
   JsonExportPayload,
   JsonUsageSummary,
+  UsageProviderId,
   UsageSummary,
 } from "../interfaces";
 import { providerIds, type ProviderId } from "./interfaces";
@@ -96,7 +97,7 @@ function mergeUsageSummariesByProvider(
   summaries: UsageSummary[],
   end: Date,
 ): UsageSummary[] {
-  const grouped = new Map<ProviderId, UsageSummary[]>();
+  const grouped = new Map<UsageProviderId, UsageSummary[]>();
 
   for (const summary of summaries) {
     if (summary.provider === "all" || summary.provider === "t3") {
