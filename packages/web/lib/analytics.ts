@@ -59,7 +59,7 @@ const providerTitles: Record<ProviderId, string> = {
   droid: "Droid",
   pi: "Pi Coding Agent",
   t3: "T3 Chat",
-  decepticon: "Decepticon Hunts",
+  other: "Other",
   agy: "Antigravity CLI",
   gemini: "Gemini CLI (legacy)",
   cursor: "Cursor",
@@ -110,7 +110,7 @@ const providerDetailThemes: Record<
     accent: "#d46922",
     accentSoft: "#fff7ed",
   },
-  decepticon: {
+  other: {
     accent: "#7c3aed",
     accentSoft: "#f5f3ff",
   },

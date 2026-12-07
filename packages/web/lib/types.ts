@@ -8,7 +8,7 @@ export type ProviderId =
   | "droid"
   | "pi"
   | "t3"
-  | "decepticon"
+  | "other"
   | "agy"
   | "gemini"
   | "cursor"

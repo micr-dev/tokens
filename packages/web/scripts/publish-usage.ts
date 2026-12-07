@@ -28,7 +28,7 @@ import type {
 } from "../../cli/src/interfaces";
 import { writePublishedCostArtifact } from "./lib/cost-analysis";
 import { syncPublishedArtifactsToGitBackupRepo } from "./lib/git-backup";
-import { loadDecepticonSummary } from "./lib/decepticon";
+import { loadOtherUsageSummary } from "./lib/other";
 import { loadT3PublishedSummary } from "./lib/t3-chat";
 
 const DEFAULT_IMPORT_PATH = ".slopmeter-data/imports/windows-history.json";
@@ -64,7 +64,7 @@ export const WEB_PROVIDER_ORDER = [
   "gemini",
   "cursor",
   "helios",
-  "decepticon",
+  "other",
 ] as const;
 
 function getDateWindow() {
@@ -568,7 +568,7 @@ export function mergePublishedUsagePayloads({
   opencodeDailyRecoveryPayload,
   hostedPayload,
   t3Summary,
-  decepticonSummaryInput,
+  otherSummaryInput,
   updatedAt,
 }: {
   currentPayload: JsonExportPayload;
@@ -576,7 +576,7 @@ export function mergePublishedUsagePayloads({
   opencodeDailyRecoveryPayload: JsonExportPayload | null;
   hostedPayload: PublishedUsagePayload | null;
   t3Summary: JsonUsageSummary | null;
-  decepticonSummaryInput?: JsonUsageSummary | null;
+  otherSummaryInput?: JsonUsageSummary | null;
   updatedAt?: Date;
 }): PublishedUsagePayload {
   // Fold gemini into agy in the RAW current payload BEFORE merging with
@@ -621,18 +621,20 @@ export function mergePublishedUsagePayloads({
     }
   }
 
-  // Decepticon hunts: one-time estimated import (Nov 28 - Dec 2, 2026).
-  // Appended after the merge like T3 so the hosted date-key filter can
-  // never drop it, with the same hosted fallback if the import file moves.
-  const hostedDecepticon = hostedPayload?.providers.find(
-    (provider) => provider.provider === "decepticon",
+  // Other tools: one-time import (Decepticon hunt estimates Nov 28 - Dec 2
+  // 2026, Beale bounty hunts Oct 30 - Nov 9 2026). Appended after the merge
+  // like T3 so the hosted date-key filter can never drop it, with the same
+  // hosted fallback if the import file moves.
+  const hostedOther = hostedPayload?.providers.find(
+    (provider) => provider.provider === "other",
   );
-  const decepticonProvider = decepticonSummaryInput ?? hostedDecepticon;
+  const otherProvider: JsonUsageSummary | null =
+    otherSummaryInput ?? hostedOther ?? null;
 
-  if (decepticonProvider) {
+  if (otherProvider) {
     mergedPayload.providers = sortPublishedProviders([
       ...mergedPayload.providers,
-      decepticonProvider,
+      otherProvider,
     ]);
   }
 
@@ -666,14 +668,13 @@ async function main() {
       ? process.env.SLOPMETER_WEB_T3_IMPORT_PATH.trim()
       : resolveHomePath(DEFAULT_T3_IMPORT_PATH),
   );
-  // One-time Decepticon hunts estimate, tracked in the repo so every
+  // One-time import for tools without their own scanner (Decepticon hunt
+  // fleet estimates, Beale bounty hunts), tracked in the repo so every
   // publishing machine sees the same rows without extra state.
-  const decepticonImportPath = resolve(
-    process.env.SLOPMETER_WEB_DECEPTICON_IMPORT_PATH?.trim()
-      ? process.env.SLOPMETER_WEB_DECEPTICON_IMPORT_PATH.trim()
-      : resolveRepoPath(
-          ".slopmeter-data/published/decepticon-history.json",
-        ),
+  const otherImportPath = resolve(
+    process.env.SLOPMETER_WEB_OTHER_IMPORT_PATH?.trim()
+      ? process.env.SLOPMETER_WEB_OTHER_IMPORT_PATH.trim()
+      : resolveRepoPath(".slopmeter-data/published/other-history.json"),
   );
   const opencodeRecoveryImportPath = resolve(
     process.env.SLOPMETER_WEB_OPENCODE_RECOVERY_IMPORT_PATH?.trim()
@@ -727,9 +728,7 @@ async function main() {
     (await readHostedPayload()) ??
     readExistingPublishedPayload(localOutputPath);
   const t3Summary = await loadT3PublishedSummary(t3ImportPath, start, end);
-  const decepticonSummary = await loadDecepticonSummary(
-    decepticonImportPath,
-  );
+  const otherUsageSummary = await loadOtherUsageSummary(otherImportPath);
   const opencodeRecoverySummary = await loadT3PublishedSummary(
     opencodeRecoveryImportPath,
     start,
@@ -749,7 +748,7 @@ async function main() {
     opencodeDailyRecoveryPayload,
     hostedPayload,
     t3Summary,
-    decepticonSummaryInput: decepticonSummary,
+    otherSummaryInput: otherUsageSummary,
     updatedAt: publishTimestamp,
   });
   const svg = renderPublishedSvg(mergedPayload);

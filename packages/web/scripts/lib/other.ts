@@ -7,19 +7,20 @@ import type {
   ModelUsage,
 } from "../../../../packages/cli/src/interfaces";
 
-const DECEPTICON_MAX_IMPORT_BYTES_ENV = "SLOPMETER_WEB_DECEPTICON_MAX_BYTES";
-const DEFAULT_DECEPTICON_MAX_IMPORT_BYTES = 8 * 1024 * 1024;
+const OTHER_MAX_IMPORT_BYTES_ENV = "SLOPMETER_WEB_OTHER_MAX_BYTES";
+const DEFAULT_OTHER_MAX_IMPORT_BYTES = 8 * 1024 * 1024;
 
 /**
- * One-time import of the Decepticon hunt fleet's estimated token usage
- * (Nov 28 - Dec 2, 2026, ~32 cloud VMs running source-review hunts). The
- * fleet's own usage records died with the VMs and the old gateway host, so
- * these daily rows are an estimate derived from supervisor telemetry
- * (per-VM call rates, fleet size, and uptime measured at 15-minute
- * intervals). The import is a raw JsonUsageSummary payload, not a message
- * log, so it is validated structurally only.
+ * One-time import of token usage from tools without their own scanner:
+ * - Decepticon hunt fleet (Nov 28 - Dec 2, 2026, ~32 cloud VMs): estimates
+ *   derived from supervisor telemetry, since the fleet's own records died
+ *   with the VMs and the old gateway host. Model names carry "(est.)".
+ * - Beale bounty hunts (Oct 30 - Nov 9, 2026): exact per-turn usage
+ *   extracted from Beale's session event store. Model names carry "[beale]".
+ * The import is a raw JsonUsageSummary payload, not a message log, so it is
+ * validated structurally only.
  */
-export async function loadDecepticonSummary(
+export async function loadOtherUsageSummary(
   importPath: string,
 ): Promise<JsonUsageSummary | null> {
   if (!existsSync(importPath)) {
@@ -27,8 +28,8 @@ export async function loadDecepticonSummary(
   }
 
   const maxBytes = getPositiveIntegerEnv(
-    DECEPTICON_MAX_IMPORT_BYTES_ENV,
-    DEFAULT_DECEPTICON_MAX_IMPORT_BYTES,
+    OTHER_MAX_IMPORT_BYTES_ENV,
+    DEFAULT_OTHER_MAX_IMPORT_BYTES,
   );
   const payload = parseJsonTextWithLimit<{ providers: JsonUsageSummary[] }>(
     readFileSync(importPath, "utf8"),
@@ -37,32 +38,37 @@ export async function loadDecepticonSummary(
   );
 
   const summary = payload.providers?.find(
-    (provider) => provider.provider === "decepticon",
+    (provider) => provider.provider === "other",
   );
 
   if (!summary || !Array.isArray(summary.daily) || summary.daily.length === 0) {
     throw new Error(
-      `Decepticon import at ${importPath} has no decepticon provider rows.`,
+      `Other-tools import at ${importPath} has no other provider rows.`,
     );
   }
 
   return {
-    provider: "decepticon",
+    provider: "other",
     daily: summary.daily,
-    insights: summary.insights ?? buildDecepticonInsights(summary.daily),
+    insights: summary.insights ?? buildOtherInsights(summary.daily),
   };
 }
 
 // The estimated import has a single synthetic model entry per day; derive
 // insights from the rows when the file omits them.
-function buildDecepticonInsights(daily: JsonUsageSummary["daily"]): Insights {
+function buildOtherInsights(daily: JsonUsageSummary["daily"]): Insights {
   const modelTotals = new Map<string, ModelUsage["tokens"]>();
 
   for (const row of daily) {
     for (const breakdown of row.breakdown ?? []) {
       const existing = modelTotals.get(breakdown.name);
       if (!existing) {
-        modelTotals.set(breakdown.name, breakdown.tokens);
+        modelTotals.set(breakdown.name, {
+          input: breakdown.tokens.input,
+          output: breakdown.tokens.output,
+          cache: { ...breakdown.tokens.cache },
+          total: breakdown.tokens.total,
+        });
         continue;
       }
       existing.input += breakdown.tokens.input;
