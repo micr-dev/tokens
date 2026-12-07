@@ -3,7 +3,7 @@ import type { DailyUsage, Insights, ModelUsage } from "./interfaces";
 import type { ProviderId } from "./lib/interfaces";
 import { formatLocalDate } from "./lib/utils";
 
-type HeatmapThemeId = ProviderId | "t3" | "all";
+type HeatmapThemeId = ProviderId | "t3" | "decepticon" | "all";
 
 interface HeatmapTheme {
   title: string;
@@ -299,6 +299,28 @@ export const heatmapThemes: Record<HeatmapThemeId, HeatmapTheme> = {
         "#6b2d4f",
         "#a95381",
         "#db2777", // saturated pink high usage
+      ],
+    },
+  },
+  // One-time record of the Nov 28 - Dec 2 2026 Decepticon source-review hunt
+  // fleet (~32 cloud VMs). Estimated from supervisor telemetry; see
+  // .slopmeter-data/imports/decepticon-history.json.
+  decepticon: {
+    title: "Decepticon Hunts",
+    colors: {
+      light: [
+        "#f5f3ff", // very light violet
+        "#ddd6fe",
+        "#a78bfa",
+        "#7c3aed",
+        "#5b21b6", // deep violet high usage
+      ],
+      dark: [
+        "#1e1b2e", // nearly gray low usage
+        "#312c4a",
+        "#4c3f7d",
+        "#7c5cd6",
+        "#a78bfa", // bright violet high usage
       ],
     },
   },
