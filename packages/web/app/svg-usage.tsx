@@ -73,6 +73,7 @@ type TooltipState = HeatmapTooltipState | DetailsTooltipState;
 type CostGroupMode = "harness" | "model";
 type CostRankMode = "cost" | "tokens" | "rate";
 type CostVisibleLimit = 5 | 10 | 20 | "all";
+type BurnGroup = "harness" | "model" | "family";
 type BurnRangeDays = (typeof burnRanges)[number]["days"];
 
 const burnRanges = [
@@ -605,12 +606,22 @@ function BurnTable({
   );
 }
 
-function DetailsView({ analytics }: { analytics: DetailsAnalytics }) {
-  const [group, setGroup] = useState<"harness" | "model" | "family">("harness");
+function DetailsView({
+  analytics,
+  group,
+  onGroupChange,
+  rangeDays,
+  onRangeChange,
+}: {
+  analytics: DetailsAnalytics;
+  group: BurnGroup;
+  onGroupChange: (group: BurnGroup) => void;
+  rangeDays: BurnRangeDays;
+  onRangeChange: (days: BurnRangeDays) => void;
+}) {
   const groupLabel = { harness: "Harness", model: "Model", family: "Family" }[
     group
   ];
-  const [rangeDays, setRangeDays] = useState<BurnRangeDays>(30);
   const burn = useMemo(() => {
     if (group === "harness") {
       return buildDailyBurn(analytics.providers, rangeDays);
@@ -635,7 +646,7 @@ function DetailsView({ analytics }: { analytics: DetailsAnalytics }) {
                 type="button"
                 aria-pressed={group === value}
                 className={`view-toggle__button${group === value ? " is-active" : ""}`}
-                onClick={() => setGroup(value)}
+                onClick={() => onGroupChange(value)}
               >
                 {
                   { harness: "Harnesses", model: "Models", family: "Families" }[
@@ -656,7 +667,7 @@ function DetailsView({ analytics }: { analytics: DetailsAnalytics }) {
                     ? "view-toggle__button is-active"
                     : "view-toggle__button"
                 }
-                onClick={() => setRangeDays(range.days)}
+                onClick={() => onRangeChange(range.days)}
               >
                 {range.label}
               </button>
@@ -1407,10 +1418,14 @@ function UsageTooltip({
   containerRef,
   activeView,
   modelsScale,
+  detailsGroup,
+  detailsRangeDays,
 }: {
   containerRef: RefObject<HTMLElement | null>;
   activeView: UsageViewId | null;
   modelsScale: ModelsTimeScale;
+  detailsGroup: BurnGroup;
+  detailsRangeDays: BurnRangeDays;
 }) {
   const detailsTooltipTargetRef = useRef<Element | null>(null);
   const cursorTargetRef = useRef<Element | null>(null);
@@ -1421,7 +1436,7 @@ function UsageTooltip({
 
     detailsTooltipTargetRef.current = null;
     setTooltip(null);
-  }, [activeView, modelsScale]);
+  }, [activeView, modelsScale, detailsGroup, detailsRangeDays]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -1593,6 +1608,10 @@ export function SvgUsage({ svgMarkup, analytics, children }: SvgUsageProps) {
   const activeView =
     findUsageViewBySegment(useSelectedLayoutSegment())?.id ?? null;
   const [modelsScale, setModelsScale] = useState<ModelsTimeScale>("month");
+  // Keep Details controls in the shared layout shell so tab navigation does
+  // not replace a selected range with the initial 30-day view.
+  const [detailsGroup, setDetailsGroup] = useState<BurnGroup>("harness");
+  const [detailsRangeDays, setDetailsRangeDays] = useState<BurnRangeDays>(30);
   const showAntigravityNoData =
     analytics !== null &&
     !analytics.providers.some((provider) => provider.provider === "agy");
@@ -1631,7 +1650,13 @@ export function SvgUsage({ svgMarkup, analytics, children }: SvgUsageProps) {
         />
       ) : activeView === "details" ? (
         <main ref={containerRef} className="page-shell page-shell--details">
-          <DetailsView analytics={analytics} />
+          <DetailsView
+            analytics={analytics}
+            group={detailsGroup}
+            onGroupChange={setDetailsGroup}
+            rangeDays={detailsRangeDays}
+            onRangeChange={setDetailsRangeDays}
+          />
         </main>
       ) : activeView === "cost" && analytics.cost ? (
         <main ref={containerRef} className="page-shell page-shell--cost">
@@ -1651,6 +1676,8 @@ export function SvgUsage({ svgMarkup, analytics, children }: SvgUsageProps) {
         containerRef={containerRef}
         activeView={activeView}
         modelsScale={modelsScale}
+        detailsGroup={detailsGroup}
+        detailsRangeDays={detailsRangeDays}
       />
     </div>
   );
