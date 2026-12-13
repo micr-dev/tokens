@@ -1,5 +1,13 @@
 # web
 
+## performance
+- label: moving the custom cursor coalesces pointer events without React renders or repeated tooltip layout measurements, and keeps the tooltip clamped after content or viewport changes
+  command: bun test packages/web/test/cursor.test.ts
+  tags: [implemented, performance]
+- label: chart tooltips update without rerendering model or cost charts, while chart controls still update the displayed data
+  command: bun test packages/web/test/interaction-performance.test.ts
+  tags: [implemented, performance]
+
 ## public feed
 - label: the public v1 usage feed serves the same published snapshot as the dashboard
   command: bun test packages/web/test/public-usage-api.test.ts
