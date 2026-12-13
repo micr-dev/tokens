@@ -112,7 +112,7 @@ function mergeUsageSummariesByProvider(
     grouped.set(summary.provider, existing);
   }
 
-  return providerIds.flatMap((provider) => {
+  return ([...providerIds, "capy"] as const).flatMap((provider) => {
     const entries = grouped.get(provider);
 
     if (!entries || entries.length === 0) {

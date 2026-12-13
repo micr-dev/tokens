@@ -3,15 +3,18 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import assert from "node:assert/strict";
 import test from "node:test";
+import { totalsToRows, type DailyTotalsByDate } from "../../cli/src/lib/utils";
+import { addCapyItems } from "../scripts/lib/capy";
+import { splitBillableTokens } from "../scripts/lib/cost-analysis";
 import {
   buildBundledPublishedDataModule,
   buildPublishedBackupPaths,
   mergePublishedUsagePayloads,
   writePublishedBackupArtifacts,
-  WEB_PROVIDER_ORDER,
+  sortPublishedProviders,
 } from "../scripts/publish-usage";
 
-test("mergePublishedUsagePayloads preserves hosted providers and applies canonical web order", () => {
+test("mergePublishedUsagePayloads preserves hosted providers and ranks providers by recent usage", () => {
   const merged = mergePublishedUsagePayloads({
     currentPayload: {
       version: "2026-03-03",
@@ -137,7 +140,7 @@ test("mergePublishedUsagePayloads preserves hosted providers and applies canonic
 
   assert.deepEqual(
     merged.providers.map((provider) => provider.provider),
-    ["codex", "opencode", "claude", "agy", "droid", "t3"],
+    ["claude", "codex", "droid", "opencode", "agy", "t3"],
   );
   const firstTotal = (id: string) =>
     merged.providers.find((provider) => provider.provider === id)?.daily[0]
@@ -149,14 +152,29 @@ test("mergePublishedUsagePayloads preserves hosted providers and applies canonic
   assert.equal(firstTotal("claude"), 12);
 });
 
-test("Antigravity follows Claude Code in canonical published order", () => {
-  assert.equal(WEB_PROVIDER_ORDER.indexOf("agy"), WEB_PROVIDER_ORDER.indexOf("claude") + 1);
-});
-
-test("NanoClaw follows Codex in canonical published order", () => {
-  assert.equal(
-    WEB_PROVIDER_ORDER.indexOf("nanoclaw"),
-    WEB_PROVIDER_ORDER.indexOf("codex") + 1,
+test("ranks providers over exactly 7 dates, breaking ties by provider id", () => {
+  const row = (date: string, total: number) => ({
+    date,
+    total,
+    input: total,
+    output: 0,
+    cache: { input: 0, output: 0 },
+    breakdown: [],
+  });
+  const ranked = sortPublishedProviders(
+    [
+      {
+        provider: "pi",
+        daily: [row("2026-03-23", 100), row("2026-03-31", 100)],
+      },
+      { provider: "codex", daily: [row("2026-03-30", 5)] },
+      { provider: "agy", daily: [row("2026-03-24", 3), row("2026-03-25", 2)] },
+    ],
+    "2026-03-30",
+  );
+  assert.deepEqual(
+    ranked.map((p) => p.provider),
+    ["agy", "codex", "pi"],
   );
 });
 
@@ -762,4 +780,76 @@ test("buildBundledPublishedDataModule emits a typed module with payload and svg"
   assert.match(moduleSource, /publishedSvgMarkup/);
   assert.match(moduleSource, /<svg>ok<\/svg>/);
   assert.match(moduleSource, /"provider": "codex"/);
+});
+
+test("Capy counts cached input once across models and keeps costs disjoint", () => {
+  const tokens = {
+    inputTokens: 100,
+    outputTokens: 10,
+    cacheReadTokens: 60,
+    cacheWriteTokens: 25,
+  };
+  const totals: DailyTotalsByDate = new Map();
+  const item = (userId: string | null, model: string, itemType = "llm") => ({
+    start: "2026-03-01T00:00:00Z",
+    dimensions: { model, itemType, userId },
+    tokens,
+  });
+  addCapyItems(
+    totals,
+    [
+      item("owner", "openai/gpt-5"),
+      item("owner", "anthropic/claude-opus-4"),
+      item(null, "unattributed"),
+      item("another", "openai/gpt-5"),
+      item("owner", "review", "review"),
+    ],
+    "owner",
+  );
+  const rows = totalsToRows(totals);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0]!.total, 220);
+  assert.equal(rows[0]!.breakdown.length, 2);
+  assert.deepEqual(splitBillableTokens("capy", rows[0]!), {
+    input: 30,
+    output: 20,
+    cacheRead: 120,
+    cacheWrite: 50,
+  });
+});
+
+test("Capy history survives repeat publishes without stacking hosted days", () => {
+  const currentPayload = {
+    version: "2026-03-03",
+    start: "2026-03-01",
+    end: "2026-03-30",
+    providers: [
+      {
+        provider: "capy" as const,
+        daily: [
+          {
+            date: "2026-03-01",
+            input: 10,
+            output: 1,
+            total: 11,
+            cache: { input: 3, output: 2 },
+            breakdown: [],
+          },
+        ],
+      },
+    ],
+  };
+  const options = {
+    currentPayload,
+    importedPayload: null,
+    opencodeDailyRecoveryPayload: null,
+    t3Summary: null,
+    updatedAt: new Date("2026-03-30T00:00:00Z"),
+  };
+  const hostedPayload = mergePublishedUsagePayloads({
+    ...options,
+    hostedPayload: null,
+  });
+  const published = mergePublishedUsagePayloads({ ...options, hostedPayload });
+  assert.equal(published.providers[0]?.daily[0]?.total, 11);
 });

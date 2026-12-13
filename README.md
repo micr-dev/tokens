@@ -182,6 +182,8 @@ Canonical operator instructions now live in [`docs/tokens-micr-dev-runbook.md`](
 - If `--all` is passed, the CLI renders one merged graph across all providers with consolidated totals, streaks, and model rankings.
 - Pi Coding Agent usage is derived from assistant messages in Pi and GSD session logs, grouped by the model that handled each turn.
 - Hermes and Helios stay separate provider sections even when they route to other backends underneath.
+- The homepage keeps All Providers first, then ranks providers by tokens over the report date and preceding 6 dates. Ties use provider ID.
+- The web publisher reads the Capy API key from `~/.config/capy-acp/api-key` and the personal ID from `~/.config/capy-acp/user-id` (the matching ID from `GET /api/v1/users`). It imports only that user’s daily UTC model usage, excluding reviews and unattributed activity, from 2026, the account's first active year. Capy input already includes cache reads and writes. Without the key, the publisher retains the existing Capy history.
 - T3 Chat is hosted-page-only and is sourced from a one-time local export during `publish:web`.
 - If provider flags are passed, `slopmeter` only loads those providers and only prints availability for those providers.
 - If no provider flags are passed, the CLI loads all providers and prints availability for all providers.

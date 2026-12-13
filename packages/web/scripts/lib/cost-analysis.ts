@@ -39,7 +39,7 @@ interface ModelAccumulator {
 // Loaders disagree on where cache tokens live, so split them per harness:
 // - omp reports input/output without cache reads/writes
 //   (total = input + output + cache.input + cache.output);
-// - cursor folds cache writes into input ("Input (w/ Cache Write)");
+// - cursor and capy include both cache reads and writes in input;
 // - every other loader folds cache reads into input and cache writes into output.
 // Clamping keeps the rare row whose cache exceeds its bucket from going negative.
 export function splitBillableTokens(
@@ -58,7 +58,7 @@ export function splitBillableTokens(
     };
   }
 
-  if (provider === "cursor") {
+  if (provider === "cursor" || provider === "capy") {
     return {
       input: Math.max(tokens.input - cacheRead - cacheWrite, 0),
       cacheRead,

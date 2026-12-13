@@ -9,8 +9,11 @@
 - label: Antigravity includes T3 Code ACP conversations once, including usage records without field 6
   command: bunx tsx --test --test-name-pattern 'includes T3 ACP' packages/cli/test/antigravity.test.ts
   tags: [implemented]
-- label: Antigravity follows Claude Code in the published provider order
-  command: bunx tsx --test --test-name-pattern 'Antigravity follows Claude' packages/web/test/publish-usage.test.ts
+- label: The homepage ranks providers by tokens over the 7 dates ending on the report date
+  command: bun test packages/web/test/publish-usage.test.ts -t 'ranks providers'
+  tags: [implemented]
+- label: Only the configured user’s Capy history is included and it counts cached tokens once and retains model breakdowns
+  command: bun test packages/web/test/publish-usage.test.ts -t 'Capy'
   tags: [implemented]
 - label: OpenCode includes its active CLI data directory alongside older local history
   command: bunx tsx --test --test-name-pattern 'OpenCode resolves native data path' packages/cli/test/cli.test.ts

@@ -1,9 +1,6 @@
 import svgBuilder, { type SVGBuilderInstance } from "svg-builder";
-import type { DailyUsage, Insights, ModelUsage } from "./interfaces";
-import type { ProviderId } from "./lib/interfaces";
+import type { DailyUsage, Insights, ModelUsage, UsageProviderId } from "./interfaces";
 import { formatLocalDate } from "./lib/utils";
-
-type HeatmapThemeId = ProviderId | "t3" | "other" | "all";
 
 interface HeatmapTheme {
   title: string;
@@ -78,7 +75,7 @@ interface SurfacePalette {
   muted: string;
 }
 
-export const heatmapThemes: Record<HeatmapThemeId, HeatmapTheme> = {
+export const heatmapThemes: Record<UsageProviderId, HeatmapTheme> = {
   claude: {
     title: "Claude Code",
     colors: {
@@ -300,6 +297,13 @@ export const heatmapThemes: Record<HeatmapThemeId, HeatmapTheme> = {
         "#a95381",
         "#db2777", // saturated pink high usage
       ],
+    },
+  },
+  capy: {
+    title: "Capy",
+    colors: {
+      light: ["#fef3c7", "#fde68a", "#fbbf24", "#d97706", "#92400e"],
+      dark: ["#2b2218", "#583812", "#975406", "#d97706", "#fbbf24"],
     },
   },
   // One-time record of usage from tools without their own scanner:

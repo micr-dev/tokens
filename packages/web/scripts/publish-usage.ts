@@ -17,7 +17,11 @@ import {
   toJsonUsageSummary,
   type PublishedUsagePayload,
 } from "../../cli/src/lib/export";
-import { mergeUsageSummaries } from "../../cli/src/lib/utils";
+import {
+  formatLocalDate,
+  getRecentWindowStart,
+  mergeUsageSummaries,
+} from "../../cli/src/lib/utils";
 import { providerIds, aggregateUsage } from "../../cli/src/providers";
 import { loadLatestModelPrices } from "../lib/model-prices";
 import type { PublishedCostPayload } from "../lib/types";
@@ -28,6 +32,7 @@ import type {
 } from "../../cli/src/interfaces";
 import { writePublishedCostArtifact } from "./lib/cost-analysis";
 import { syncPublishedArtifactsToGitBackupRepo } from "./lib/git-backup";
+import { loadCapySummary } from "./lib/capy";
 import { loadOtherUsageSummary } from "./lib/other";
 import { loadT3PublishedSummary } from "./lib/t3-chat";
 
@@ -50,23 +55,6 @@ const DEFAULT_BLOB_PATH = "slopmeter/daily-usage.json";
 const DEFAULT_SVG_BLOB_PATH = "slopmeter/heatmap-last-year.svg";
 const REPO_ROOT = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const CLAUDE_EXCLUDED_DATES = new Set(["2026-03-10", "2026-03-17"]);
-export const WEB_PROVIDER_ORDER = [
-  "codex",
-  "nanoclaw",
-  "omp",
-  "opencode",
-  "claude",
-  "agy",
-  "hermes",
-  "droid",
-  "pi",
-  "t3",
-  "gemini",
-  "cursor",
-  "helios",
-  "other",
-] as const;
-
 function getDateWindow() {
   const start = new Date();
 
@@ -274,7 +262,10 @@ function filterImportableProviders(
   return {
     ...payload,
     providers: payload.providers.filter(
-      (provider) => provider.provider !== "all" && provider.provider !== "t3",
+      (provider) =>
+        provider.provider !== "all" &&
+        provider.provider !== "t3" &&
+        provider.provider !== "other",
     ),
   };
 }
@@ -306,7 +297,7 @@ function buildCanonicalPayloadInputs({
     return freshPayloads;
   }
 
-  const hosted = filterImportableProviders(toJsonExportPayload(hostedPayload));
+  const hosted = filterImportableProviders(hostedPayload);
   const hostedTotals = sumProviderDateTotals([hosted]);
   const freshTotals = sumProviderDateTotals(freshPayloads);
   const recomputeFrom = new Date(`${currentPayload.end}T00:00:00.000Z`);
@@ -361,19 +352,6 @@ function toUsageSummary(
   };
 }
 
-function toJsonExportPayload(
-  payload: PublishedUsagePayload,
-): JsonExportPayload {
-  return {
-    version: payload.version,
-    start: payload.start,
-    end: payload.end,
-    providers: payload.providers.filter(
-      (provider) => provider.provider !== "t3",
-    ),
-  };
-}
-
 function getMergedSectionTitle(providers: UsageSummary[]) {
   return providers
     .map((provider) => heatmapThemes[provider.provider].title)
@@ -422,7 +400,7 @@ function sanitizePublishedPayload(payload: PublishedUsagePayload) {
 
   return {
     ...payload,
-    providers: sortPublishedProviders(continuityProviders),
+    providers: sortPublishedProviders(continuityProviders, payload.end),
   };
 }
 
@@ -504,14 +482,8 @@ function foldGeminiIntoAntigravityProvider(
   ];
 }
 
-function renderPublishedSvg(payload: PublishedUsagePayload) {
-  const providerSummaries = WEB_PROVIDER_ORDER.flatMap((providerId) => {
-    const summary = payload.providers.find(
-      (provider) => provider.provider === providerId,
-    );
-
-    return summary ? [toUsageSummary(summary)] : [];
-  });
+export function renderPublishedSvg(payload: PublishedUsagePayload) {
+  const providerSummaries = payload.providers.map(toUsageSummary);
   const mergedSummary = mergeUsageSummaries(
     "all",
     providerSummaries,
@@ -543,23 +515,24 @@ function renderPublishedSvg(payload: PublishedUsagePayload) {
 
 export function sortPublishedProviders(
   providers: PublishedUsagePayload["providers"],
+  end: string,
 ) {
-  const ordered = new Map(
-    WEB_PROVIDER_ORDER.map((providerId, index) => [providerId, index]),
-  );
-
-  return [...providers].sort((left, right) => {
-    const leftOrder =
-      ordered.get(left.provider as (typeof WEB_PROVIDER_ORDER)[number]) ??
-      Number.MAX_SAFE_INTEGER;
-    const rightOrder =
-      ordered.get(right.provider as (typeof WEB_PROVIDER_ORDER)[number]) ??
-      Number.MAX_SAFE_INTEGER;
-
-    return (
-      leftOrder - rightOrder || left.provider.localeCompare(right.provider)
-    );
-  });
+  const start = formatLocalDate(getRecentWindowStart(parseDateOnly(end), 7));
+  return providers
+    .map((summary) => ({
+      summary,
+      total: summary.daily.reduce(
+        (sum, row) =>
+          row.date >= start && row.date <= end ? sum + row.total : sum,
+        0,
+      ),
+    }))
+    .sort(
+      (a, b) =>
+        b.total - a.total ||
+        a.summary.provider.localeCompare(b.summary.provider),
+    )
+    .map((entry) => entry.summary);
 }
 
 export function mergePublishedUsagePayloads({
@@ -598,44 +571,13 @@ export function mergePublishedUsagePayloads({
     updatedAt,
   );
 
-  if (t3Summary) {
-    mergedPayload.providers = sortPublishedProviders([
-      ...mergedPayload.providers,
-      t3Summary,
-    ]);
-  } else {
-    // Fallback: preserve T3 from the hosted/existing published payload
-    // when the source export file is unavailable. This prevents T3 history
-    // from silently disappearing when the export file is removed.
-    const hostedT3 = hostedPayload?.providers.find(
-      (provider) => provider.provider === "t3",
-    );
-
-    if (hostedT3) {
-      mergedPayload.providers = sortPublishedProviders([
-        ...mergedPayload.providers,
-        hostedT3,
-      ]);
-    } else {
-      mergedPayload.providers = sortPublishedProviders(mergedPayload.providers);
-    }
-  }
-
-  // Other tools: one-time import (Decepticon hunt estimates Nov 28 - Dec 2
-  // 2026, Beale bounty hunts Oct 30 - Nov 9 2026). Appended after the merge
-  // like T3 so the hosted date-key filter can never drop it, with the same
-  // hosted fallback if the import file moves.
-  const hostedOther = hostedPayload?.providers.find(
-    (provider) => provider.provider === "other",
-  );
-  const otherProvider: JsonUsageSummary | null =
-    otherSummaryInput ?? hostedOther ?? null;
-
-  if (otherProvider) {
-    mergedPayload.providers = sortPublishedProviders([
-      ...mergedPayload.providers,
-      otherProvider,
-    ]);
+  for (const [id, snapshot] of [
+    ["t3", t3Summary],
+    ["other", otherSummaryInput],
+  ] as const) {
+    const summary =
+      snapshot ?? hostedPayload?.providers.find((p) => p.provider === id);
+    if (summary) mergedPayload.providers.push(summary);
   }
 
   return sanitizePublishedPayload(mergedPayload);
@@ -644,7 +586,7 @@ export function mergePublishedUsagePayloads({
 async function main() {
   const { start, end } = getDateWindow();
   const { rowsByProvider, warnings } = await aggregateUsage({ start, end });
-  const currentProviders = providerIds.flatMap((provider) => {
+  const currentProviders: UsageSummary[] = providerIds.flatMap((provider) => {
     const summary = rowsByProvider[provider];
 
     return summary ? [summary] : [];
@@ -719,7 +661,13 @@ async function main() {
     process.env.SLOPMETER_WEB_BLOB_PATH?.trim() || DEFAULT_BLOB_PATH;
   const svgBlobPath =
     process.env.SLOPMETER_WEB_SVG_BLOB_PATH?.trim() || DEFAULT_SVG_BLOB_PATH;
+  const capy = await loadCapySummary();
+  if (capy) {
+    currentProviders.push(capy);
+    if (capy.daily[0]!.date < start) start.setTime(capy.daily[0]!.date.getTime());
+  }
   const currentPayload = createJsonExportPayload(start, end, currentProviders);
+
   const importedPayload = readImportedPayload(importPath);
   const opencodeDailyRecoveryPayload = readImportedPayload(
     opencodeDailyRecoveryImportPath,
