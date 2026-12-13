@@ -6,6 +6,9 @@
   tags: [implemented]
 
 ## providers
+- label: Capy uses the mascot’s reddish brown in its heatmap and analytics
+  command: grep -Fq '#af5f51' packages/cli/src/graph.ts && grep -Fq '#af5f51' packages/web/lib/analytics.ts && grep -Fq '#af5f51' .slopmeter-data/published/heatmap-last-year.svg
+  tags: [implemented]
 - label: Antigravity includes T3 Code ACP conversations once, including usage records without field 6
   command: bunx tsx --test --test-name-pattern 'includes T3 ACP' packages/cli/test/antigravity.test.ts
   tags: [implemented]

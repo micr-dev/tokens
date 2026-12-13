@@ -112,8 +112,8 @@ const providerDetailThemes: Record<
     accentSoft: "#fff7ed",
   },
   capy: {
-    accent: "#d97706",
-    accentSoft: "#fef3c7",
+    accent: "#af5f51",
+    accentSoft: "#f8e9e5",
   },
   other: {
     accent: "#7c3aed",

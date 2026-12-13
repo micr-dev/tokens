@@ -302,8 +302,8 @@ export const heatmapThemes: Record<UsageProviderId, HeatmapTheme> = {
   capy: {
     title: "Capy",
     colors: {
-      light: ["#fef3c7", "#fde68a", "#fbbf24", "#d97706", "#92400e"],
-      dark: ["#2b2218", "#583812", "#975406", "#d97706", "#fbbf24"],
+      light: ["#f8e9e5", "#eac2b8", "#d58e7c", "#af5f51", "#73392f"],
+      dark: ["#302321", "#57342e", "#84473d", "#af5f51", "#dc9380"],
     },
   },
   // One-time record of usage from tools without their own scanner:
