@@ -875,14 +875,20 @@ body {
 
 .cursor-shell__icon {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 26px;
   height: 31px;
   flex-shrink: 0;
+  will-change: transform;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
 }
 
 .cursor-tooltip {
   position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
   width: min(312px, calc(100vw - 56px));
   min-width: 228px;
   padding: 10px 12px 12px;

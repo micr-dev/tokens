@@ -95,6 +95,19 @@ const preciseCurrencyFormatter = new Intl.NumberFormat("en-US", {
   currency: "USD",
   maximumFractionDigits: 2,
 });
+const fullDateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+});
+const shortDateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+});
+const monthFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "2-digit",
+});
 const modelScaleOrder: ModelsTimeScale[] = ["year", "month", "week", "day"];
 const costGroupModes: CostGroupMode[] = ["harness", "model"];
 const costRankModes: CostRankMode[] = ["cost", "tokens", "rate"];
@@ -178,25 +191,15 @@ function readTooltipState(target: SVGRectElement, x: number, y: number) {
 }
 
 function formatFullDate(value: string) {
-  return new Date(`${value}T00:00:00`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  return fullDateFormatter.format(new Date(`${value}T00:00:00`));
 }
 
 function formatShortDate(value: string) {
-  return new Date(`${value}T00:00:00`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-  });
+  return shortDateFormatter.format(new Date(`${value}T00:00:00`));
 }
 
 function formatMonthLabel(value: string) {
-  return new Date(`${value}-01T00:00:00`).toLocaleDateString("en-US", {
-    month: "short",
-    year: "2-digit",
-  });
+  return monthFormatter.format(new Date(`${value}-01T00:00:00`));
 }
 
 function formatExactNumber(value: number) {
@@ -224,11 +227,7 @@ function formatCostRate(value: number | null) {
 }
 
 function formatGeneratedAt(value: string) {
-  return new Date(value).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  return fullDateFormatter.format(new Date(value));
 }
 
 function createDetailsTooltip(label: string, value: string, note?: string) {
@@ -1386,7 +1385,10 @@ const HeatmapView = memo(function HeatmapView({
   );
 });
 
-function isViewAvailable(view: UsageViewId, analytics: DetailsAnalytics | null) {
+function isViewAvailable(
+  view: UsageViewId,
+  analytics: DetailsAnalytics | null,
+) {
   switch (view) {
     case "heatmap":
       return true;
@@ -1399,18 +1401,20 @@ function isViewAvailable(view: UsageViewId, analytics: DetailsAnalytics | null) 
   }
 }
 
-export function SvgUsage({ svgMarkup, analytics, children }: SvgUsageProps) {
-  const containerRef = useRef<HTMLElement>(null);
+// Hover state belongs to this overlay, so changing a tooltip never reconciles
+// the thousands of chart elements rendered by the page alongside it.
+function UsageTooltip({
+  containerRef,
+  activeView,
+  modelsScale,
+}: {
+  containerRef: RefObject<HTMLElement | null>;
+  activeView: UsageViewId | null;
+  modelsScale: ModelsTimeScale;
+}) {
   const detailsTooltipTargetRef = useRef<Element | null>(null);
   const cursorTargetRef = useRef<Element | null>(null);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
-  // `null` means the URL is not a tab (the not-found page renders as children).
-  const activeView =
-    findUsageViewBySegment(useSelectedLayoutSegment())?.id ?? null;
-  const [modelsScale, setModelsScale] = useState<ModelsTimeScale>("month");
-  const showAntigravityNoData =
-    analytics !== null &&
-    !analytics.providers.some((provider) => provider.provider === "agy");
 
   useEffect(() => {
     cursorTargetRef.current = null;
@@ -1476,8 +1480,14 @@ export function SvgUsage({ svgMarkup, analytics, children }: SvgUsageProps) {
         return;
       }
 
+      const nextTarget = target.closest("[data-details-tooltip]");
+
+      if (!nextTarget || detailsTooltipTargetRef.current === nextTarget) {
+        return;
+      }
+
       const nextTooltip = readDetailsTooltipState(
-        target,
+        nextTarget,
         event.clientX,
         event.clientY,
       );
@@ -1486,9 +1496,7 @@ export function SvgUsage({ svgMarkup, analytics, children }: SvgUsageProps) {
         return;
       }
 
-      detailsTooltipTargetRef.current = target.closest(
-        "[data-details-tooltip]",
-      );
+      detailsTooltipTargetRef.current = nextTarget;
       setCursorTarget(target);
       setTooltip(nextTooltip);
     }
@@ -1568,6 +1576,28 @@ export function SvgUsage({ svgMarkup, analytics, children }: SvgUsageProps) {
   }, [activeView]);
 
   return (
+    <Cursor
+      active
+      accentColor={tooltip?.accentColor ?? "#111111"}
+      showTooltip={tooltip !== null}
+      className="cursor-tooltip"
+    >
+      {tooltip ? <CursorTooltipContent tooltip={tooltip} /> : null}
+    </Cursor>
+  );
+}
+
+export function SvgUsage({ svgMarkup, analytics, children }: SvgUsageProps) {
+  const containerRef = useRef<HTMLElement>(null);
+  // `null` means the URL is not a tab (the not-found page renders as children).
+  const activeView =
+    findUsageViewBySegment(useSelectedLayoutSegment())?.id ?? null;
+  const [modelsScale, setModelsScale] = useState<ModelsTimeScale>("month");
+  const showAntigravityNoData =
+    analytics !== null &&
+    !analytics.providers.some((provider) => provider.provider === "agy");
+
+  return (
     <div className="page-root">
       <div className="page-header">
         <nav className="view-toggle" aria-label="Page view">
@@ -1617,14 +1647,11 @@ export function SvgUsage({ svgMarkup, analytics, children }: SvgUsageProps) {
         </main>
       )}
       {children}
-      <Cursor
-        active
-        accentColor={tooltip?.accentColor ?? "#111111"}
-        showTooltip={tooltip !== null}
-        className="cursor-tooltip"
-      >
-        {tooltip ? <CursorTooltipContent tooltip={tooltip} /> : null}
-      </Cursor>
+      <UsageTooltip
+        containerRef={containerRef}
+        activeView={activeView}
+        modelsScale={modelsScale}
+      />
     </div>
   );
 }

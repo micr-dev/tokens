@@ -21,7 +21,12 @@ jobs:
         with:
           bun-version: 1.3.3
       - run: bun install --frozen-lockfile
-      - run: bun test packages/web/test/public-usage-api.test.ts
+      - name: Test dashboard interactions and public feed
+        run: >-
+          bun test
+          packages/web/test/cursor.test.ts
+          packages/web/test/interaction-performance.test.ts
+          packages/web/test/public-usage-api.test.ts
       - run: bunx next build
       - name: Verify export
         run: |

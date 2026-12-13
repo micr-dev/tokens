@@ -1,10 +1,10 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
-  useState,
   type CSSProperties,
   type ReactNode,
   type SVGProps,
@@ -123,19 +123,17 @@ function MouseIcon(props: Readonly<SVGProps<SVGSVGElement>>) {
 function clampTooltipPosition(
   x: number,
   y: number,
-  element: HTMLDivElement | null,
+  size: { width: number; height: number },
+  viewport: { width: number; height: number },
 ) {
-  const width = element?.offsetWidth ?? fallbackTooltipWidth;
-  const height = element?.offsetHeight ?? fallbackTooltipHeight;
-
   return {
     x: Math.max(
       viewportPadding,
-      Math.min(x, window.innerWidth - width - viewportPadding),
+      Math.min(x, viewport.width - size.width - viewportPadding),
     ),
     y: Math.max(
       viewportPadding,
-      Math.min(y, window.innerHeight - height - viewportPadding),
+      Math.min(y, viewport.height - size.height - viewportPadding),
     ),
   };
 }
@@ -149,26 +147,110 @@ export function Cursor({
   showTooltip = false,
 }: Readonly<CursorProps>) {
   const frameRef = useRef<number | null>(null);
-  const pendingPositionRef = useRef<{ x: number; y: number } | null>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const iconRef = useRef<SVGSVGElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
-  const [trackedPosition, setTrackedPosition] = useState<{
+  const trackedPositionRef = useRef<{
     x: number;
     y: number;
   } | null>(null);
-  const [tooltipPosition, setTooltipPosition] = useState<{
-    x: number;
-    y: number;
-  } | null>(null);
-  const resolvedPosition = position ?? trackedPosition;
+  const controlledPositionRef = useRef(position);
+  const activeRef = useRef(active);
+  const tooltipSizeRef = useRef({
+    width: fallbackTooltipWidth,
+    height: fallbackTooltipHeight,
+  });
+  const viewportRef = useRef({ width: 0, height: 0 });
+
+  // Pointer movement only updates transforms. Keep it outside React so a
+  // moving tooltip neither commits a render nor forces a layout every frame.
+  const drawPosition = useCallback(() => {
+    const shell = shellRef.current;
+    const icon = iconRef.current;
+    const resolvedPosition =
+      controlledPositionRef.current ?? trackedPositionRef.current;
+
+    if (!shell || !icon) {
+      return;
+    }
+
+    if (!activeRef.current || !resolvedPosition) {
+      shell.style.visibility = "hidden";
+      return;
+    }
+
+    icon.style.transform = `translate3d(${resolvedPosition.x - pointerHotspot.x}px, ${resolvedPosition.y - pointerHotspot.y}px, 0)`;
+
+    const tooltip = tooltipRef.current;
+
+    if (tooltip) {
+      const clamped = clampTooltipPosition(
+        resolvedPosition.x + tooltipOffset.x,
+        resolvedPosition.y + tooltipOffset.y,
+        tooltipSizeRef.current,
+        viewportRef.current,
+      );
+
+      tooltip.style.transform = `translate3d(${clamped.x}px, ${clamped.y}px, 0)`;
+    }
+
+    shell.style.visibility = "visible";
+  }, []);
+
+  const measureTooltip = useCallback(() => {
+    const tooltip = tooltipRef.current;
+
+    if (tooltip) {
+      tooltipSizeRef.current = {
+        width: tooltip.offsetWidth,
+        height: tooltip.offsetHeight,
+      };
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    activeRef.current = active;
+    controlledPositionRef.current = position;
+    viewportRef.current = {
+      width: window.innerWidth,
+      height: window.innerHeight,
+    };
+    drawPosition();
+  }, [active, position, drawPosition]);
+
+  useLayoutEffect(() => {
+    // Measure new content before painting, then observe size changes caused by
+    // font loading or wrapping. No element dimensions are read on pointermove.
+    measureTooltip();
+    drawPosition();
+
+    const tooltip = tooltipRef.current;
+
+    if (!tooltip) {
+      return;
+    }
+
+    const observer = new ResizeObserver(() => {
+      measureTooltip();
+      drawPosition();
+    });
+    observer.observe(tooltip);
+
+    return () => observer.disconnect();
+  }, [children, className, showTooltip, drawPosition, measureTooltip]);
 
   useEffect(() => {
     function flushPointerPosition() {
       frameRef.current = null;
-      setTrackedPosition(pendingPositionRef.current);
+      drawPosition();
     }
 
     function handlePointerMove(event: PointerEvent) {
-      pendingPositionRef.current = { x: event.clientX, y: event.clientY };
+      trackedPositionRef.current = { x: event.clientX, y: event.clientY };
+
+      if (!activeRef.current || controlledPositionRef.current) {
+        return;
+      }
 
       if (frameRef.current === null) {
         frameRef.current = window.requestAnimationFrame(flushPointerPosition);
@@ -176,76 +258,63 @@ export function Cursor({
     }
 
     function clearPointer() {
-      pendingPositionRef.current = null;
+      trackedPositionRef.current = null;
 
       if (frameRef.current !== null) {
         window.cancelAnimationFrame(frameRef.current);
         frameRef.current = null;
       }
 
-      setTrackedPosition(null);
+      drawPosition();
+    }
+
+    function handleResize() {
+      viewportRef.current = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      };
+      measureTooltip();
+      drawPosition();
     }
 
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("blur", clearPointer);
+    window.addEventListener("resize", handleResize);
     document.documentElement.addEventListener("mouseleave", clearPointer);
 
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("blur", clearPointer);
+      window.removeEventListener("resize", handleResize);
       document.documentElement.removeEventListener("mouseleave", clearPointer);
 
       if (frameRef.current !== null) {
         window.cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
       }
     };
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!active || !resolvedPosition || !showTooltip) {
-      setTooltipPosition(null);
-      return;
-    }
-
-    setTooltipPosition(
-      clampTooltipPosition(
-        resolvedPosition.x + tooltipOffset.x,
-        resolvedPosition.y + tooltipOffset.y,
-        tooltipRef.current,
-      ),
-    );
-  }, [active, children, resolvedPosition, showTooltip]);
-
-  if (!active || !resolvedPosition) {
-    return null;
-  }
+  }, [drawPosition, measureTooltip]);
 
   const accent = accentColor?.trim() || "#111111";
   const foreground = getContrastColor(accent);
 
   const shellStyle = {
+    visibility: "hidden",
     "--cursor-accent": accent,
     "--cursor-foreground": foreground,
     "--cursor-muted": withAlpha(foreground, 0.78),
-    "--cursor-outline": withAlpha("#ffffff", foreground === "#0f172a" ? 0.7 : 0.96),
+    "--cursor-outline": withAlpha(
+      "#ffffff",
+      foreground === "#0f172a" ? 0.7 : 0.96,
+    ),
     "--cursor-note": withAlpha(foreground, 0.14),
   } as CSSProperties;
 
-  const iconStyle = {
-    left: resolvedPosition.x - pointerHotspot.x,
-    top: resolvedPosition.y - pointerHotspot.y,
-  } satisfies CSSProperties;
-
-  const bubbleStyle = {
-    left: tooltipPosition?.x ?? resolvedPosition.x + tooltipOffset.x,
-    top: tooltipPosition?.y ?? resolvedPosition.y + tooltipOffset.y,
-  } satisfies CSSProperties;
-
   return (
-    <div className="cursor-shell" style={shellStyle}>
-      <MouseIcon className="cursor-shell__icon" style={iconStyle} />
+    <div ref={shellRef} className="cursor-shell" style={shellStyle}>
+      <MouseIcon ref={iconRef} className="cursor-shell__icon" />
       {showTooltip ? (
-        <div ref={tooltipRef} className={className} style={bubbleStyle}>
+        <div ref={tooltipRef} className={className}>
           {children}
         </div>
       ) : null}
