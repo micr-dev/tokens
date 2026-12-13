@@ -72,8 +72,11 @@
   command: bun test packages/web/test/daily-burn.test.ts --test-name-pattern 'tab routes' && grep -Fq 'export const dynamicParams = false;' 'packages/web/app/[view]/page.tsx' && grep -Fq 'export const dynamicParams = false;' 'app/[view]/page.tsx' && grep -Fq 'useSelectedLayoutSegment()' packages/web/app/svg-usage.tsx && grep -Fq '<Link' packages/web/app/svg-usage.tsx && grep -Fq 'template: "%s · Daily Usage"' packages/web/app/layout.tsx && grep -Fq 'template: "%s · Daily Usage"' app/layout.tsx && grep -Fq '<UsageShell>' app/layout.tsx
   tags: [implemented]
 - label: the Details tab shows a daily burn chart of smooth stacked token areas per harness in provider accent colors, with 7d/30d/90d/1y ranges, a PEAK readout for the visible range, per-day hover tooltips, and a per-harness range table instead of provider cards
-  command: bun test packages/web/test/daily-burn.test.ts && grep -Fq '<DetailsView analytics={analytics} />' packages/web/app/svg-usage.tsx && grep -Fq '{ label: "1y", days: 365 }' packages/web/app/svg-usage.tsx && grep -Fq 'data-details-tooltip={day.tooltip}' packages/web/app/svg-usage.tsx && ! grep -Fq 'LegacyProviderCards' packages/web/app/svg-usage.tsx && ! grep -Fq 'provider-card' packages/web/app/globals.css
+  command: bun test packages/web/test/daily-burn.test.ts && grep -Fq '<DetailsView' packages/web/app/svg-usage.tsx && grep -Fq '{ label: "1y", days: 365 }' packages/web/app/svg-usage.tsx && grep -Fq 'data-details-tooltip={day.tooltip}' packages/web/app/svg-usage.tsx && ! grep -Fq 'LegacyProviderCards' packages/web/app/svg-usage.tsx && ! grep -Fq 'provider-card' packages/web/app/globals.css
   tags: [implemented]
+- label: Details updates the full selected 7d/30d/90d/1y chart and totals for every grouping, preserves its range and grouping across tab navigation, and clears stale tooltips when either control changes
+  command: bun test packages/web/test/interaction-performance.test.ts --test-name-pattern 'Details'
+  tags: [implemented, details-range]
 
 ## cost
 - label: the web report exposes a Cost tab with harness totals as the canonical top-line spend and provider/model costs as a partition drill-down subtotal

@@ -13,7 +13,7 @@ import type {
   PublishedUsagePayload,
 } from "../lib/types";
 
-let selectedSegment = "models";
+let selectedSegment: string | null = "models";
 
 mock.module("next/navigation", () => ({
   useSelectedLayoutSegment: () => selectedSegment,
@@ -162,6 +162,14 @@ async function mountUsage(segment: string, analytics: DetailsAnalytics) {
 
   return {
     host,
+    async navigate(segment: string | null) {
+      selectedSegment = segment;
+      await act(async () => {
+        root.render(
+          createElement(SvgUsage, { svgMarkup: "", analytics, children: null }),
+        );
+      });
+    },
     async hover(target: Element, previous?: Element) {
       await act(async () => {
         previous?.dispatchEvent(
@@ -213,6 +221,107 @@ async function mountUsage(segment: string, analytics: DetailsAnalytics) {
 function tooltipLabel(host: HTMLElement) {
   return host.querySelector(".cursor-tooltip__eyebrow")?.textContent;
 }
+
+function detailsControl(host: HTMLElement, group: string, label: string) {
+  const control = [
+    ...host.querySelectorAll(`[role="group"][aria-label="${group}"] button`),
+  ].find((button) => button.textContent === label);
+  assert.ok(control, `${group} control ${label} exists`);
+  return control;
+}
+
+test("Details range controls update the chart and totals for every grouping", async () => {
+  const ui = await mountUsage("details", createAnalytics());
+
+  try {
+    for (const group of ["Harnesses", "Models", "Families"]) {
+      await ui.click(detailsControl(ui.host, "Usage grouping", group));
+
+      for (const [label, days, total] of [
+        ["7d", 7, "200"],
+        ["1y", 365, "300"],
+        ["90d", 90, "300"],
+        ["30d", 30, "200"],
+      ] as const) {
+        await ui.click(detailsControl(ui.host, "Range", label));
+        assert.equal(
+          detailsControl(ui.host, "Range", label).getAttribute("aria-pressed"),
+          "true",
+        );
+        assert.equal(ui.host.querySelectorAll(".burn-chart__day").length, days);
+        assert.equal(
+          ui.host.querySelector(".burn-table tfoot td")?.textContent,
+          total,
+        );
+      }
+    }
+  } finally {
+    await ui.cleanup();
+  }
+});
+
+test("Details keeps the selected range and grouping when returning from another tab", async () => {
+  const ui = await mountUsage("details", createAnalytics());
+
+  try {
+    await ui.click(detailsControl(ui.host, "Range", "1y"));
+    await ui.click(detailsControl(ui.host, "Usage grouping", "Families"));
+    const annualChart = ui.host
+      .querySelector(".burn-chart__svg")
+      ?.getAttribute("aria-label");
+    assert.ok(annualChart);
+
+    for (const segment of ["models", "cost", null]) {
+      await ui.navigate(segment);
+      assert.equal(ui.host.querySelector(".burn-view"), null);
+      await ui.navigate("details");
+      assert.equal(
+        detailsControl(ui.host, "Range", "1y").getAttribute("aria-pressed"),
+        "true",
+      );
+      assert.equal(
+        detailsControl(ui.host, "Usage grouping", "Families").getAttribute(
+          "aria-pressed",
+        ),
+        "true",
+      );
+      assert.equal(ui.host.querySelectorAll(".burn-chart__day").length, 365);
+      assert.equal(
+        ui.host.querySelector(".burn-chart__svg")?.getAttribute("aria-label"),
+        annualChart,
+      );
+      assert.equal(
+        ui.host.querySelector(".burn-table tfoot td")?.textContent,
+        "300",
+      );
+    }
+  } finally {
+    await ui.cleanup();
+  }
+});
+
+test("Details control changes clear the previous chart tooltip", async () => {
+  const ui = await mountUsage("details", createAnalytics());
+
+  try {
+    for (const [group, label] of [
+      ["Range", "1y"],
+      ["Usage grouping", "Families"],
+    ]) {
+      const day = ui.host.querySelector(".burn-chart__day:last-child");
+      assert.ok(day);
+      await ui.hover(day);
+      assert.ok(tooltipLabel(ui.host));
+      // Keyboard activation need not move the pointer off the old target.
+      await ui.click(detailsControl(ui.host, group, label));
+      assert.equal(tooltipLabel(ui.host), undefined);
+      await ui.hover(day);
+      assert.ok(tooltipLabel(ui.host));
+    }
+  } finally {
+    await ui.cleanup();
+  }
+});
 
 test("model hover updates the tooltip without rebuilding the chart; period controls still work", async () => {
   const analytics = createAnalytics();
