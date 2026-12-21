@@ -1,8 +1,8 @@
 {
   "version": "2026-03-03",
   "start": "2025-07-11",
-  "end": "2026-12-20",
-  "updatedAt": "2026-12-20T21:30:16.937Z",
+  "end": "2026-12-21",
+  "updatedAt": "2026-12-21T03:40:12.161Z",
   "providers": [
     {
       "provider": "codex",
@@ -22,18 +22,18 @@
         "recentMostUsedModel": {
           "name": "gpt-6.3-astra",
           "tokens": {
-            "input": 14053246254,
-            "output": 22581115,
+            "input": 14255243742,
+            "output": 22963517,
             "cache": {
-              "input": 13923317229,
+              "input": 14123566338,
               "output": 0
             },
-            "total": 14075827369
+            "total": 14278207259
           }
         },
         "streaks": {
           "longest": 165,
-          "current": 35
+          "current": 36
         }
       },
       "daily": [
@@ -10437,37 +10437,62 @@
         },
         {
           "date": "2026-12-20",
-          "input": 943863917,
-          "output": 1793680,
+          "input": 1032464484,
+          "output": 1976804,
           "cache": {
-            "input": 934957009,
+            "input": 1022598507,
             "output": 0
           },
-          "total": 945657597,
-          "displayValue": 945657597,
+          "total": 1034441288,
+          "displayValue": 1034441288,
           "breakdown": [
             {
               "name": "gpt-6.3-astra",
               "tokens": {
-                "input": 943759371,
-                "output": 1792865,
+                "input": 1031830770,
+                "output": 1975490,
                 "cache": {
-                  "input": 934889315,
+                  "input": 1022134851,
                   "output": 0
                 },
-                "total": 945552236
+                "total": 1033806260
               }
             },
             {
               "name": "gpt-6.2-sol",
               "tokens": {
-                "input": 104546,
-                "output": 815,
+                "input": 633714,
+                "output": 1314,
                 "cache": {
-                  "input": 67694,
+                  "input": 463656,
                   "output": 0
                 },
-                "total": 105361
+                "total": 635028
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "input": 113926089,
+          "output": 199777,
+          "cache": {
+            "input": 113003573,
+            "output": 0
+          },
+          "total": 114125866,
+          "displayValue": 114125866,
+          "breakdown": [
+            {
+              "name": "gpt-6.3-astra",
+              "tokens": {
+                "input": 113926089,
+                "output": 199777,
+                "cache": {
+                  "input": 113003573,
+                  "output": 0
+                },
+                "total": 114125866
               }
             }
           ]
@@ -10480,30 +10505,30 @@
         "mostUsedModel": {
           "name": "gemini-4-neon",
           "tokens": {
-            "input": 3664953254,
-            "output": 17863339,
+            "input": 3677332680,
+            "output": 17912331,
             "cache": {
-              "input": 3452241048,
+              "input": 3463512861,
               "output": 0
             },
-            "total": 3682816593
+            "total": 3695245011
           }
         },
         "recentMostUsedModel": {
           "name": "gemini-4-neon",
           "tokens": {
-            "input": 3644395388,
-            "output": 17742293,
+            "input": 3634406309,
+            "output": 17560509,
             "cache": {
-              "input": 3434238108,
+              "input": 3424804822,
               "output": 0
             },
-            "total": 3662137681
+            "total": 3651966818
           }
         },
         "streaks": {
-          "longest": 15,
-          "current": 15
+          "longest": 16,
+          "current": 16
         }
       },
       "daily": [
@@ -15091,25 +15116,50 @@
         },
         {
           "date": "2026-12-20",
-          "input": 15469693,
-          "output": 93958,
+          "input": 19247986,
+          "output": 110886,
           "cache": {
-            "input": 13564911,
+            "input": 16597831,
             "output": 0
           },
-          "total": 15563651,
-          "displayValue": 15563651,
+          "total": 19358872,
+          "displayValue": 19358872,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 15469693,
-                "output": 93958,
+                "input": 19247986,
+                "output": 110886,
                 "cache": {
-                  "input": 13564911,
+                  "input": 16597831,
                   "output": 0
                 },
-                "total": 15563651
+                "total": 19358872
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "input": 8601133,
+          "output": 32064,
+          "cache": {
+            "input": 8238893,
+            "output": 0
+          },
+          "total": 8633197,
+          "displayValue": 8633197,
+          "breakdown": [
+            {
+              "name": "gemini-4-neon",
+              "tokens": {
+                "input": 8601133,
+                "output": 32064,
+                "cache": {
+                  "input": 8238893,
+                  "output": 0
+                },
+                "total": 8633197
               }
             }
           ]
@@ -16320,13 +16370,13 @@
         "recentMostUsedModel": {
           "name": "deepseek-v4-1-flash-1017",
           "tokens": {
-            "input": 3971411329,
-            "output": 5807357,
+            "input": 3964276778,
+            "output": 5791842,
             "cache": {
-              "input": 3890870144,
+              "input": 3883960064,
               "output": 0
             },
-            "total": 3977218686
+            "total": 3970068620
           }
         },
         "streaks": {
@@ -27416,25 +27466,25 @@
         },
         {
           "date": "2026-12-20",
-          "input": 67541968,
-          "output": 101059,
+          "input": 182771685,
+          "output": 215860,
           "cache": {
-            "input": 61984768,
+            "input": 175057920,
             "output": 0
           },
-          "total": 67643027,
-          "displayValue": 67643027,
+          "total": 182987545,
+          "displayValue": 182987545,
           "breakdown": [
             {
               "name": "mistral-5-0-flash",
               "tokens": {
-                "input": 67541968,
-                "output": 101059,
+                "input": 182771685,
+                "output": 215860,
                 "cache": {
-                  "input": 61984768,
+                  "input": 175057920,
                   "output": 0
                 },
-                "total": 67643027
+                "total": 182987545
               }
             }
           ]
@@ -27459,18 +27509,18 @@
         "recentMostUsedModel": {
           "name": "claude-opus-5-5",
           "tokens": {
-            "input": 11996269071,
-            "output": 276328008,
+            "input": 11759144417,
+            "output": 270568801,
             "cache": {
-              "input": 11996173143,
-              "output": 244769094
+              "input": 11759050009,
+              "output": 239627843
             },
-            "total": 12272597079
+            "total": 12029713218
           }
         },
         "streaks": {
           "longest": 26,
-          "current": 4
+          "current": 0
         }
       },
       "daily": [
@@ -30994,30 +31044,30 @@
         "mostUsedModel": {
           "name": "gpt-6.1-terra",
           "tokens": {
-            "input": 5113246572,
-            "output": 5639746,
+            "input": 5116365969,
+            "output": 5641093,
             "cache": {
-              "input": 4980063673,
+              "input": 4982933954,
               "output": 0
             },
-            "total": 5118886318
+            "total": 5122007062
           }
         },
         "recentMostUsedModel": {
           "name": "gpt-6.1-terra",
           "tokens": {
-            "input": 3060442812,
-            "output": 3203012,
+            "input": 3038550114,
+            "output": 3177487,
             "cache": {
-              "input": 2989958329,
+              "input": 2969258306,
               "output": 0
             },
-            "total": 3063645824
+            "total": 3041727601
           }
         },
         "streaks": {
-          "longest": 67,
-          "current": 67
+          "longest": 68,
+          "current": 68
         }
       },
       "daily": [
@@ -32829,25 +32879,50 @@
         },
         {
           "date": "2026-12-20",
-          "input": 7507044,
-          "output": 5238,
+          "input": 9895289,
+          "output": 6387,
           "cache": {
-            "input": 6858789,
+            "input": 9241828,
             "output": 0
           },
-          "total": 7512282,
-          "displayValue": 7512282,
+          "total": 9901676,
+          "displayValue": 9901676,
           "breakdown": [
             {
               "name": "gpt-6.1-terra",
               "tokens": {
-                "input": 7507044,
-                "output": 5238,
+                "input": 9895289,
+                "output": 6387,
                 "cache": {
-                  "input": 6858789,
+                  "input": 9241828,
                   "output": 0
                 },
-                "total": 7512282
+                "total": 9901676
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "input": 731152,
+          "output": 198,
+          "cache": {
+            "input": 487242,
+            "output": 0
+          },
+          "total": 731350,
+          "displayValue": 731350,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 731152,
+                "output": 198,
+                "cache": {
+                  "input": 487242,
+                  "output": 0
+                },
+                "total": 731350
               }
             }
           ]
