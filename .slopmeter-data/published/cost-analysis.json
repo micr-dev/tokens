@@ -1,14 +1,14 @@
 {
   "version": "2026-10-21",
-  "generatedAt": "2026-12-22T03:35:37.116Z",
+  "generatedAt": "2026-12-22T09:36:10.182Z",
   "source": "tokens.micr.dev published daily usage, priced per model and day with @pydantic/genai-prices",
   "dateRange": {
     "start": "2025-06-07",
     "end": "2026-12-22"
   },
-  "grandTotalTokens": 310366601266,
-  "harnessTotalCostUsd": 131775.14,
-  "modelTotalCostUsd": 131775.14,
+  "grandTotalTokens": 310390485198,
+  "harnessTotalCostUsd": 131778.1,
+  "modelTotalCostUsd": 131778.1,
   "coverageNote": "API-price equivalent for this token usage. Most or all of these tokens were used through subscription plans rather than metered API billing.",
   "harnesses": [
     {
@@ -121,11 +121,11 @@
       "activeDays": 145,
       "firstDate": "2025-12-08",
       "lastDate": "2026-12-22",
-      "totalCostUsd": 2008.3784561950004,
-      "totalTokens": 6195573236,
-      "inputTokens": 6149719599,
-      "outputTokens": 45853637,
-      "cacheReadTokens": 5593226042,
+      "totalCostUsd": 2011.3438628950003,
+      "totalTokens": 6198235033,
+      "inputTokens": 6152380579,
+      "outputTokens": 45854454,
+      "cacheReadTokens": 5594990880,
       "monthly": [
         {
           "month": "2025-12",
@@ -228,11 +228,11 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 3640423435,
-          "outputTokens": 17828011,
-          "cacheReadTokens": 3431321712,
-          "totalTokens": 3658251446,
-          "costUsd": 1361.5295844000007,
+          "inputTokens": 3643084415,
+          "outputTokens": 17828828,
+          "cacheReadTokens": 3433086550,
+          "totalTokens": 3660913243,
+          "costUsd": 1364.4949911000006,
           "activeDays": 20
         }
       ]
@@ -484,10 +484,10 @@
       "firstDate": "2026-10-15",
       "lastDate": "2026-12-22",
       "totalCostUsd": 507.76832863999994,
-      "totalTokens": 7041094239,
-      "inputTokens": 7025036748,
-      "outputTokens": 16057491,
-      "cacheReadTokens": 6794534076,
+      "totalTokens": 7062316374,
+      "inputTokens": 7046200906,
+      "outputTokens": 16115468,
+      "cacheReadTokens": 6815214140,
       "monthly": [
         {
           "month": "2026-10",
@@ -509,10 +509,10 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 2104173945,
-          "outputTokens": 5574916,
-          "cacheReadTokens": 2057743932,
-          "totalTokens": 2109748861,
+          "inputTokens": 2125338103,
+          "outputTokens": 5632893,
+          "cacheReadTokens": 2078423996,
+          "totalTokens": 2130970996,
           "costUsd": 127.14230460000005,
           "activeDays": 22
         }
@@ -1322,11 +1322,11 @@
     },
     {
       "name": "gemini-4-neon",
-      "totalCostUsd": 1641.3477433500007,
-      "totalTokens": 4145470196,
-      "inputTokens": 4125082892,
-      "outputTokens": 20387304,
-      "cacheReadTokens": 3873582629,
+      "totalCostUsd": 1644.3131500500006,
+      "totalTokens": 4148131993,
+      "inputTokens": 4127743872,
+      "outputTokens": 20388121,
+      "cacheReadTokens": 3875347467,
       "monthsActive": 2,
       "monthly": [
         {
@@ -1339,11 +1339,11 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 3672626704,
-          "outputTokens": 17434679,
-          "cacheReadTokens": 3452510899,
-          "totalTokens": 3690061383,
-          "costUsd": 1439.7442348500008
+          "inputTokens": 3675287684,
+          "outputTokens": 17435496,
+          "cacheReadTokens": 3454275737,
+          "totalTokens": 3692723180,
+          "costUsd": 1442.7096415500007
         }
       ]
     },
@@ -5527,18 +5527,18 @@
     {
       "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
       "totalCostUsd": 0,
-      "totalTokens": 477667463,
-      "inputTokens": 473926246,
-      "outputTokens": 3741217,
-      "cacheReadTokens": 465876680,
+      "totalTokens": 498889598,
+      "inputTokens": 495090404,
+      "outputTokens": 3799194,
+      "cacheReadTokens": 486556744,
       "monthsActive": 1,
       "monthly": [
         {
           "month": "2026-12",
-          "inputTokens": 473926246,
-          "outputTokens": 3741217,
-          "cacheReadTokens": 465876680,
-          "totalTokens": 477667463,
+          "inputTokens": 495090404,
+          "outputTokens": 3799194,
+          "cacheReadTokens": 486556744,
+          "totalTokens": 498889598,
           "costUsd": 0
         }
       ]
@@ -7216,11 +7216,11 @@
     },
     {
       "month": "2026-12",
-      "inputTokens": 49352233439,
-      "outputTokens": 411925156,
-      "cacheReadTokens": 50727219759,
-      "totalTokens": 52289827267,
-      "costUsd": 16564.292307564992,
+      "inputTokens": 49376058577,
+      "outputTokens": 411983950,
+      "cacheReadTokens": 50749664661,
+      "totalTokens": 52313711199,
+      "costUsd": 16567.25771426499,
       "activeDays": 128
     }
   ],
@@ -7267,7 +7267,7 @@
     },
     {
       "model": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
-      "totalTokens": 477667463,
+      "totalTokens": 498889598,
       "status": "missing-cost"
     },
     {
