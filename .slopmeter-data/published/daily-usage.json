@@ -2,7 +2,7 @@
   "version": "2026-03-03",
   "start": "2025-07-11",
   "end": "2026-12-24",
-  "updatedAt": "2026-12-24T09:32:42.554Z",
+  "updatedAt": "2026-12-24T15:45:28.147Z",
   "providers": [
     {
       "provider": "codex",
@@ -22,13 +22,13 @@
         "recentMostUsedModel": {
           "name": "gpt-6.3-astra",
           "tokens": {
-            "input": 17306052501,
-            "output": 27159980,
+            "input": 17351051347,
+            "output": 27207161,
             "cache": {
-              "input": 17145587293,
+              "input": 17190069111,
               "output": 0
             },
-            "total": 17333212481
+            "total": 17378258508
           }
         },
         "streaks": {
@@ -10609,15 +10609,27 @@
         },
         {
           "date": "2026-12-24",
-          "input": 1832342,
-          "output": 6641,
+          "input": 46831188,
+          "output": 53822,
           "cache": {
-            "input": 1685069,
+            "input": 46166887,
             "output": 0
           },
-          "total": 1838983,
-          "displayValue": 1838983,
+          "total": 46885010,
+          "displayValue": 46885010,
           "breakdown": [
+            {
+              "name": "gpt-6.3-astra",
+              "tokens": {
+                "input": 45149599,
+                "output": 47721,
+                "cache": {
+                  "input": 44593800,
+                  "output": 0
+                },
+                "total": 45197320
+              }
+            },
             {
               "name": "gpt-6.2-sol",
               "tokens": {
@@ -10628,18 +10640,6 @@
                   "output": 0
                 },
                 "total": 1687690
-              }
-            },
-            {
-              "name": "gpt-6.3-astra",
-              "tokens": {
-                "input": 150753,
-                "output": 540,
-                "cache": {
-                  "input": 111982,
-                  "output": 0
-                },
-                "total": 151293
               }
             }
           ]
@@ -14400,25 +14400,49 @@
         },
         {
           "date": "2026-12-24",
-          "input": 130829560,
-          "output": 9019102,
+          "input": 321634897,
+          "output": 19538171,
           "cache": {
-            "input": 130828198,
-            "output": 8414803
+            "input": 321631803,
+            "output": 17698608
           },
-          "total": 139848662,
-          "displayValue": 139848662,
+          "total": 341173068,
+          "displayValue": 341173068,
           "breakdown": [
             {
               "name": "claude-opus-5-6",
               "tokens": {
-                "input": 130829560,
-                "output": 9019102,
+                "input": 319289429,
+                "output": 18928366,
                 "cache": {
-                  "input": 130828198,
-                  "output": 8414803
+                  "input": 319286387,
+                  "output": 17108758
                 },
-                "total": 139848662
+                "total": 338217795
+              }
+            },
+            {
+              "name": "claude-sonnet-5-6",
+              "tokens": {
+                "input": 2222165,
+                "output": 505356,
+                "cache": {
+                  "input": 2222119,
+                  "output": 485658
+                },
+                "total": 2727521
+              }
+            },
+            {
+              "name": "claude-haiku-5-5",
+              "tokens": {
+                "input": 123303,
+                "output": 104449,
+                "cache": {
+                  "input": 123297,
+                  "output": 104192
+                },
+                "total": 227752
               }
             }
           ]
@@ -14454,7 +14478,7 @@
         },
         "streaks": {
           "longest": 103,
-          "current": 5
+          "current": 6
         }
       },
       "daily": [
@@ -25732,6 +25756,31 @@
               }
             }
           ]
+        },
+        {
+          "date": "2026-12-24",
+          "input": 1385226,
+          "output": 20499,
+          "cache": {
+            "input": 1105948,
+            "output": 0
+          },
+          "total": 1405725,
+          "displayValue": 1405725,
+          "breakdown": [
+            {
+              "name": "gemini-4-neon",
+              "tokens": {
+                "input": 1385226,
+                "output": 20499,
+                "cache": {
+                  "input": 1105948,
+                  "output": 0
+                },
+                "total": 1405725
+              }
+            }
+          ]
         }
       ]
     },
@@ -25741,25 +25790,25 @@
         "mostUsedModel": {
           "name": "gemini-4-neon",
           "tokens": {
-            "input": 4317240354,
-            "output": 21590854,
+            "input": 4330875851,
+            "output": 21625141,
             "cache": {
-              "input": 4051785528,
+              "input": 4063124384,
               "output": 0
             },
-            "total": 4338831208
+            "total": 4352500992
           }
         },
         "recentMostUsedModel": {
           "name": "gemini-4-neon",
           "tokens": {
-            "input": 4136257904,
-            "output": 20029901,
+            "input": 4149893401,
+            "output": 20064188,
             "cache": {
-              "input": 3889771983,
+              "input": 3901110839,
               "output": 0
             },
-            "total": 4156287805
+            "total": 4169957589
           }
         },
         "streaks": {
@@ -30500,25 +30549,25 @@
         },
         {
           "date": "2026-12-24",
-          "input": 28218684,
-          "output": 231195,
+          "input": 41854181,
+          "output": 265482,
           "cache": {
-            "input": 24788547,
+            "input": 36127403,
             "output": 0
           },
-          "total": 28449879,
-          "displayValue": 28449879,
+          "total": 42119663,
+          "displayValue": 42119663,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 28218684,
-                "output": 231195,
+                "input": 41854181,
+                "output": 265482,
                 "cache": {
-                  "input": 24788547,
+                  "input": 36127403,
                   "output": 0
                 },
-                "total": 28449879
+                "total": 42119663
               }
             }
           ]
@@ -30531,25 +30580,25 @@
         "mostUsedModel": {
           "name": "google/gemini-4-neon",
           "tokens": {
-            "input": 2005847038,
-            "output": 14155695,
+            "input": 2026895488,
+            "output": 14739478,
             "cache": {
-              "input": 1855871252,
+              "input": 1863496290,
               "output": 0
             },
-            "total": 2020002733
+            "total": 2041634966
           }
         },
         "recentMostUsedModel": {
           "name": "google/gemini-4-neon",
           "tokens": {
-            "input": 2005847038,
-            "output": 14155695,
+            "input": 2026895488,
+            "output": 14739478,
             "cache": {
-              "input": 1855871252,
+              "input": 1863496290,
               "output": 0
             },
-            "total": 2020002733
+            "total": 2041634966
           }
         },
         "streaks": {
@@ -31846,15 +31895,27 @@
         },
         {
           "date": "2026-12-24",
-          "input": 390724,
-          "output": 476,
+          "input": 21450994,
+          "output": 585691,
           "cache": {
-            "input": 381696,
+            "input": 8013724,
             "output": 0
           },
-          "total": 391200,
-          "displayValue": 391200,
+          "total": 22036685,
+          "displayValue": 22036685,
           "breakdown": [
+            {
+              "name": "google/gemini-4-neon",
+              "tokens": {
+                "input": 21048450,
+                "output": 583783,
+                "cache": {
+                  "input": 7625038,
+                  "output": 0
+                },
+                "total": 21632233
+              }
+            },
             {
               "name": "particle/particle-1",
               "tokens": {
@@ -31865,6 +31926,18 @@
                   "output": 0
                 },
                 "total": 391200
+              }
+            },
+            {
+              "name": "deepseek/deepseek-v4.1-flash-1017",
+              "tokens": {
+                "input": 11820,
+                "output": 1432,
+                "cache": {
+                  "input": 6990,
+                  "output": 0
+                },
+                "total": 13252
               }
             }
           ]
@@ -33799,50 +33872,50 @@
         },
         {
           "date": "2026-12-23",
-          "input": 112959165,
-          "output": 444408,
+          "input": 95281451,
+          "output": 404093,
           "cache": {
-            "input": 96892958,
+            "input": 81735470,
             "output": 0
           },
-          "total": 113403573,
-          "displayValue": 113403573,
+          "total": 95685544,
+          "displayValue": 95685544,
           "breakdown": [
             {
               "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
               "tokens": {
-                "input": 112959165,
-                "output": 444408,
+                "input": 95281451,
+                "output": 404093,
                 "cache": {
-                  "input": 96892958,
+                  "input": 81735470,
                   "output": 0
                 },
-                "total": 113403573
+                "total": 95685544
               }
             }
           ]
         },
         {
           "date": "2026-12-24",
-          "input": 44883804,
-          "output": 240421,
+          "input": 72266463,
+          "output": 320229,
           "cache": {
-            "input": 40579156,
+            "input": 65115076,
             "output": 0
           },
-          "total": 45124225,
-          "displayValue": 45124225,
+          "total": 72586692,
+          "displayValue": 72586692,
           "breakdown": [
             {
               "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
               "tokens": {
-                "input": 44883804,
-                "output": 240421,
+                "input": 72266463,
+                "output": 320229,
                 "cache": {
-                  "input": 40579156,
+                  "input": 65115076,
                   "output": 0
                 },
-                "total": 45124225
+                "total": 72586692
               }
             }
           ]
