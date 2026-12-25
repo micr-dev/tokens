@@ -47,7 +47,11 @@ const fullMonthLabels = [
   "December",
 ];
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
-const MAJOR_VENDOR_SHARE_THRESHOLD = 0.01;
+// A maker gets a Models row for a lasting share of all usage, or for a larger
+// share of recent usage so newly adopted models show up without waiting months.
+const ALL_TIME_VENDOR_SHARE_THRESHOLD = 0.005;
+const RECENT_VENDOR_SHARE_THRESHOLD = 0.01;
+const RECENT_VENDOR_DAYS = 30;
 
 const providerTitles: Record<ProviderId, string> = {
   codex: "Codex",
@@ -144,6 +148,8 @@ const vendorTitles: Record<VendorCompanyId, string> = {
   nvidia: "NVIDIA",
   deepseek: "DeepSeek",
   alibaba: "Alibaba",
+  mistral: "Mistral",
+  meta: "Meta",
 };
 
 const vendorBaseHues: Record<VendorCompanyId, number> = {
@@ -157,6 +163,9 @@ const vendorBaseHues: Record<VendorCompanyId, number> = {
   nvidia: 126,
   deepseek: 358,
   alibaba: 24,
+  // Kept clear of the orange makers so stacked families stay distinguishable.
+  mistral: 300,
+  meta: 220,
 };
 
 const vendorToneOffsets = [0, -10, 12, -18, 22, -28, 32, -38, 42, -48];
@@ -167,6 +176,8 @@ const preferredVendorOrder: VendorCompanyId[] = [
   "google",
   "moonshot",
   "deepseek",
+  "mistral",
+  "meta",
   "alibaba",
   "minimax",
   "xai",
@@ -201,6 +212,13 @@ const modelAliasPrefixes = [
   "alibaba/",
   "nvidia/",
   "z-ai/",
+  "meta/",
+  "xiaomi/",
+  "unbiased/",
+  "stealth/",
+  "openrouter/",
+  "opencode/",
+  "mistral-vibe-relay/",
 ];
 
 function padNumber(value: number) {
@@ -306,9 +324,25 @@ function normalizeModelName(modelName: string) {
   return normalized;
 }
 
-function canonicalizeVendorModelName(modelName: string) {
+function canonicalizeVendorModelName(modelName: string): string {
   const normalized = normalizeModelName(modelName);
+  // Imported usage tags its source, e.g. "[beale]" or "(est.)". Keep those rows
+  // separate, but name the model itself like every other row.
+  const tagged = normalized.match(/^(.+?) (\[[^\]]+\]|\(est\.\))$/);
+
+  if (tagged) {
+    return `${canonicalizeVendorModelName(tagged[1])} ${tagged[2]}`;
+  }
+
   let canonical = normalized;
+
+  // Reseller and gateway spellings of the same model.
+  canonical = canonical.replace(/^zen-/, "");
+  canonical = canonical.replace(
+    /^zai-glm-(\d)-(\d)(-flash)?(?:-vibe)?$/,
+    "glm-$1.$2$3",
+  );
+  canonical = canonical.replace(/^glm(?=\d)/, "glm-");
 
   canonical = canonical.replace(
     /^(?:antigravity|star)-(?=(?:claude|gemini|gpt|glm|deepseek|grok|kimi|minimax|nemotron|qwen|o\d))/,
@@ -322,6 +356,11 @@ function canonicalizeVendorModelName(modelName: string) {
   );
   canonical = canonical.replace(/-(?:\d{4}|\d{8})$/, "");
 
+  // Reasoning effort changes the request, not the model.
+  canonical = canonical.replace(
+    /^(claude-(?:haiku|sonnet|opus)-\d-\d)-(?:low|medium|high)$/,
+    "$1",
+  );
   canonical = canonical.replace(
     /^claude-(haiku|sonnet|opus)-(\d)-(\d)(?:-(?:thinking|reasoning))?$/,
     "claude-$2.$3-$1",
@@ -339,6 +378,10 @@ function canonicalizeVendorModelName(modelName: string) {
     "claude-$1-$2",
   );
 
+  canonical = canonical.replace(
+    /^deepseek-v(\d)-(\d)(?=-|$)/,
+    "deepseek-v$1.$2",
+  );
   canonical = canonical.replace(
     /^deepseek-chat-v(\d(?:\.\d+)?)(?:-.+)?$/,
     "deepseek-v$1",
@@ -385,58 +428,74 @@ function canonicalizeVendorModelName(modelName: string) {
   return canonical;
 }
 
-function classifyVendorCompany(modelName: string): VendorCompanyId | null {
-  const normalized = canonicalizeVendorModelName(modelName);
+// One list decides a model's maker for the Models rows, Cost groups and Details
+// families. Makers without a vendor ID only appear in Details.
+const modelFamilyPatterns: [
+  RegExp,
+  VendorCompanyId | { label: string; hue: number },
+][] = [
+  [/^gpt(?:[-\s]|$)/, "openai"],
+  [/^o\d(?:-|$)/, "openai"],
+  [/^duo-chat-gpt(?:-|$)/, "openai"],
+  [/^claude(?:[-\s]|$)/, "anthropic"],
+  [/^duo-chat-(?:opus|sonnet|haiku)(?:-|$)/, "anthropic"],
+  [/^gemini(?:[-\s]|$)/, "google"],
+  [/^gemma(?:[-\d:\s]|$)/, "google"],
+  [/^glm(?:[-\d\s]|$)/, "z-ai"],
+  [/^kimi(?:[-\s]|$)/, "moonshot"],
+  [/^deepseek(?:[-\s]|$)/, "deepseek"],
+  [/^mistral(?:[-\s]|$)/, "mistral"],
+  [/^muse(?:[-\s]|$)/, "meta"],
+  [/^qwen(?:[\d.\-\s]|$)/, "alibaba"],
+  [/^grok(?:[-\s]|$)/, "xai"],
+  [/^sherlock-think-alpha(?:-|$)/, "xai"],
+  [/^minimax(?:[-\s]|$)/, "minimax"],
+  [/^nemotron(?:[-\s]|$)/, "nvidia"],
+  [
+    /^(?:union-alpha|pareto)(?:[-\s]|$)/,
+    { label: "Unbiased (Pareto)", hue: 280 },
+  ],
+  [/^mimo(?:[-\s]|$)/, { label: "Xiaomi", hue: 15 }],
+];
 
-  if (
-    normalized.startsWith("gpt") ||
-    normalized.startsWith("o3") ||
-    normalized.startsWith("o4") ||
-    normalized.startsWith("custom:gpt-")
-  ) {
-    return "openai";
+const modelFamilyNameOverrides: [RegExp, string][] = [
+  [/^big-pickle(?:-|$)/, "Big Pickle"],
+  [/^cursor-auto(?:-|$)/, "Cursor Auto"],
+  [/^horizon-beta(?:-|$)/, "Horizon Beta"],
+  [/^kiro-auto(?:-|$)/, "Kiro Auto"],
+];
+
+function getModelFamilyDefinition(modelName: string): {
+  label: string;
+  hue: number | null;
+  vendor: VendorCompanyId | null;
+} {
+  const name = canonicalizeVendorModelName(modelName);
+  const maker = modelFamilyPatterns.find(([pattern]) =>
+    pattern.test(name),
+  )?.[1];
+
+  if (typeof maker === "string") {
+    return {
+      label: vendorTitles[maker],
+      hue: vendorBaseHues[maker],
+      vendor: maker,
+    };
   }
 
-  if (normalized.startsWith("glm")) {
-    return "z-ai";
+  if (maker) {
+    return { ...maker, vendor: null };
   }
 
-  if (normalized.startsWith("claude")) {
-    return "anthropic";
-  }
+  const label = modelFamilyNameOverrides.find(([pattern]) =>
+    pattern.test(name),
+  )?.[1];
 
-  if (
-    normalized.startsWith("gemini") ||
-    normalized.startsWith("google/gemini")
-  ) {
-    return "google";
-  }
+  return { label: label ?? name, hue: null, vendor: null };
+}
 
-  if (normalized.startsWith("grok")) {
-    return "xai";
-  }
-
-  if (normalized.startsWith("kimi")) {
-    return "moonshot";
-  }
-
-  if (normalized.startsWith("deepseek")) {
-    return "deepseek";
-  }
-
-  if (normalized.startsWith("qwen")) {
-    return "alibaba";
-  }
-
-  if (normalized.startsWith("minimax")) {
-    return "minimax";
-  }
-
-  if (normalized.startsWith("nemotron")) {
-    return "nvidia";
-  }
-
-  return null;
+function classifyVendorCompany(modelName: string) {
+  return getModelFamilyDefinition(modelName).vendor;
 }
 
 function flattenModelUsage(payload: PublishedUsagePayload) {
@@ -464,7 +523,10 @@ function flattenModelUsage(payload: PublishedUsagePayload) {
   return entries;
 }
 
-function getVisibleVendorIds(entries: FlattenedModelUsage[]) {
+function getVendorsAboveShare(
+  entries: FlattenedModelUsage[],
+  threshold: number,
+) {
   const vendorTotals = new Map<VendorCompanyId, number>();
   let totalUsage = 0;
 
@@ -476,15 +538,23 @@ function getVisibleVendorIds(entries: FlattenedModelUsage[]) {
     );
   }
 
-  const visible = new Set<VendorCompanyId>();
+  return [...vendorTotals]
+    .filter(([, total]) => totalUsage > 0 && total / totalUsage >= threshold)
+    .map(([vendor]) => vendor);
+}
 
-  for (const [vendor, total] of vendorTotals.entries()) {
-    if (totalUsage > 0 && total / totalUsage >= MAJOR_VENDOR_SHARE_THRESHOLD) {
-      visible.add(vendor);
-    }
-  }
+function getVisibleVendorIds(entries: FlattenedModelUsage[], latestDate: Date) {
+  const recentStart = formatDateKey(
+    addUtcDays(latestDate, 1 - RECENT_VENDOR_DAYS),
+  );
 
-  return visible;
+  return new Set([
+    ...getVendorsAboveShare(entries, ALL_TIME_VENDOR_SHARE_THRESHOLD),
+    ...getVendorsAboveShare(
+      entries.filter((entry) => entry.date >= recentStart),
+      RECENT_VENDOR_SHARE_THRESHOLD,
+    ),
+  ]);
 }
 
 function compareVendors(
@@ -967,7 +1037,7 @@ function buildVendorAnalytics(
     return [];
   }
 
-  const visibleVendors = getVisibleVendorIds(flattened);
+  const visibleVendors = getVisibleVendorIds(flattened, latestDate);
   const rowEntries = new Map<VendorCompanyId, FlattenedModelUsage[]>();
 
   for (const entry of flattened) {
@@ -1106,6 +1176,33 @@ export function getProviderDetailTheme(provider: ProviderId) {
   return providerDetailThemes[provider];
 }
 
+/** Harnesses whose published input/output leave cache tokens out. */
+export function storesCacheSeparately(provider: string) {
+  return provider === "omp" || provider === "other";
+}
+
+// Details shows input with cache reads and output with cache writes, which is
+// how most harnesses already publish them.
+function getDisplayTokens(
+  provider: ProviderId,
+  tokens: {
+    input: number;
+    output: number;
+    cache: { input: number; output: number };
+    total: number;
+  },
+) {
+  const separate = storesCacheSeparately(provider);
+
+  return {
+    total: tokens.total,
+    input: tokens.input + (separate ? tokens.cache.input : 0),
+    output: tokens.output + (separate ? tokens.cache.output : 0),
+    cacheInput: tokens.cache.input,
+    cacheOutput: tokens.cache.output,
+  };
+}
+
 export function buildProviderAnalytics(
   provider: PublishedUsagePayload["providers"][number],
 ): ProviderAnalytics {
@@ -1121,9 +1218,11 @@ export function buildProviderAnalytics(
   const daily = [...provider.daily]
     .sort((left, right) => left.date.localeCompare(right.date))
     .map((day) => {
+      const dayTokens = getDisplayTokens(provider.provider, day);
+
       total += day.total;
-      input += day.input;
-      output += day.output;
+      input += dayTokens.input;
+      output += dayTokens.output;
       cacheTotal += day.cache.input + day.cache.output;
 
       const monthLabel = day.date.slice(0, 7);
@@ -1147,14 +1246,7 @@ export function buildProviderAnalytics(
         );
       }
 
-      return {
-        date: day.date,
-        total: day.total,
-        input: day.input,
-        output: day.output,
-        cacheInput: day.cache.input,
-        cacheOutput: day.cache.output,
-      };
+      return { date: day.date, ...dayTokens };
     });
 
   const topMonthEntry =
@@ -1364,56 +1456,6 @@ export function buildAnalytics(
   };
 }
 
-const modelFamilyPatterns: [RegExp, string, number][] = [
-  [/^gpt(?:[-\s]|$)/, vendorTitles.openai, vendorBaseHues.openai],
-  [/^o\d(?:-|$)/, vendorTitles.openai, vendorBaseHues.openai],
-  [/^claude(?:[-\s]|$)/, vendorTitles.anthropic, vendorBaseHues.anthropic],
-  [/^gemini(?:[-\s]|$)/, vendorTitles.google, vendorBaseHues.google],
-  [/^gemma(?:[-\d:\s]|$)/, vendorTitles.google, vendorBaseHues.google],
-  [/^glm(?:[-\d\s]|$)/, vendorTitles["z-ai"], vendorBaseHues["z-ai"]],
-  [/^kimi(?:[-\s]|$)/, vendorTitles.moonshot, vendorBaseHues.moonshot],
-  [/^deepseek(?:[-\s]|$)/, vendorTitles.deepseek, vendorBaseHues.deepseek],
-  [/^qwen(?:[\d.\-\s]|$)/, vendorTitles.alibaba, vendorBaseHues.alibaba],
-  [/^grok(?:[-\s]|$)/, vendorTitles.xai, vendorBaseHues.xai],
-  [/^minimax(?:[-\s]|$)/, vendorTitles.minimax, vendorBaseHues.minimax],
-  [/^nemotron(?:[-\s]|$)/, vendorTitles.nvidia, vendorBaseHues.nvidia],
-  [/^muse(?:[-\s]|$)/, "Meta", 220],
-  [/^union-alpha(?:[-\s]|$)/, "Unbiased (Pareto)", 280],
-  [/^pareto(?:[-\s]|$)/, "Unbiased (Pareto)", 280],
-  [/^mimo(?:[-\s]|$)/, "Xiaomi", 15],
-  [
-    /^duo-chat-(?:opus|sonnet|haiku)(?:-|$)/,
-    "Anthropic",
-    vendorBaseHues.anthropic,
-  ],
-  [/^duo-chat-gpt(?:-|$)/, "OpenAI", vendorBaseHues.openai],
-  [/^sherlock-think-alpha(?:-|$)/, "xAI", vendorBaseHues.xai],
-];
-
-const modelFamilyNameOverrides: [RegExp, string][] = [
-  [/^big-pickle(?:-|$)/, "Big Pickle"],
-  [/^cursor-auto(?:-|$)/, "Cursor Auto"],
-  [/^horizon-beta(?:-|$)/, "Horizon Beta"],
-  [/^kiro-auto(?:-|$)/, "Kiro Auto"],
-];
-
-function getModelFamilyDefinition(modelName: string) {
-  const normalized = canonicalizeVendorModelName(modelName);
-  const name = normalized
-    .replace(
-      /^(?:zen-|openrouter\/|meta\/|unbiased\/|xiaomi\/|opencode\/)+/,
-      "",
-    )
-    .replace(/^stealth\/union-alpha(?=-|$)/, "union-alpha");
-  const match = modelFamilyPatterns.find(([pattern]) => pattern.test(name));
-  if (match) return { label: match[1], hue: match[2] };
-
-  const label = modelFamilyNameOverrides.find(([pattern]) =>
-    pattern.test(name),
-  )?.[1];
-  return { label: label ?? normalized, hue: null };
-}
-
 /** Group known models by their maker; unknown model IDs remain separate. */
 export function getModelFamily(modelName: string) {
   return getModelFamilyDefinition(modelName).label;
@@ -1431,12 +1473,9 @@ export function buildModelBurnSeries(
     for (const day of provider.daily) {
       const rows = day.breakdown.map((row) => ({
         name: canonicalizeVendorModelName(row.name) || "Unknown model",
-        total: row.tokens.total,
-        input: row.tokens.input,
-        output: row.tokens.output,
-        cacheInput: row.tokens.cache.input,
-        cacheOutput: row.tokens.cache.output,
+        ...getDisplayTokens(provider.provider, row.tokens),
       }));
+      const dayTokens = getDisplayTokens(provider.provider, day);
       // Older published days may not have a complete model breakdown.
       const breakdownTotals = {
         total: 0,
@@ -1456,8 +1495,8 @@ export function buildModelBurnSeries(
         rows.push({
           name: "Unattributed",
           total: day.total - breakdownTotals.total,
-          input: Math.max(0, day.input - breakdownTotals.input),
-          output: Math.max(0, day.output - breakdownTotals.output),
+          input: Math.max(0, dayTokens.input - breakdownTotals.input),
+          output: Math.max(0, dayTokens.output - breakdownTotals.output),
           cacheInput: Math.max(0, day.cache.input - breakdownTotals.cacheInput),
           cacheOutput: Math.max(
             0,

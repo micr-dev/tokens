@@ -1158,3 +1158,32 @@ test("buildAnalytics returns both provider and vendor analytics", () => {
       .at(-1) ?? null,
   );
 });
+
+test("buildAnalytics shows a newly adopted vendor from its recent share", () => {
+  const day = (date: string, name: string, total: number) => {
+    const tokens = createTokens(total);
+    return { date, ...tokens, breakdown: [{ name, tokens }] };
+  };
+  const vendorsFor = (mistralDate: string) =>
+    buildAnalytics({
+      version: "1",
+      start: "2026-01-01",
+      end: "2026-06-30",
+      updatedAt: "2026-06-30T00:00:00.000Z",
+      providers: [
+        {
+          provider: "opencode",
+          insights: { streaks: { longest: 1, current: 1 } },
+          daily: [
+            day("2026-01-01", "gpt-5.4", 100_000),
+            day(mistralDate, "mistral-5-0-flash", 100),
+            day("2026-06-30", "gpt-5.4", 5_000),
+          ],
+        },
+      ],
+    }).vendors.map((vendor) => vendor.name);
+
+  // 0.1% of all usage, but about 2% of the last 30 days.
+  assert.deepEqual(vendorsFor("2026-06-01"), ["OpenAI", "Mistral"]);
+  assert.deepEqual(vendorsFor("2026-05-31"), ["OpenAI"]);
+});

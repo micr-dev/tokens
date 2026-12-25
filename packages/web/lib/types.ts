@@ -223,7 +223,9 @@ export type VendorCompanyId =
   | "xai"
   | "nvidia"
   | "deepseek"
-  | "alibaba";
+  | "alibaba"
+  | "mistral"
+  | "meta";
 
 export interface VendorModelColor {
   name: string;

@@ -29,6 +29,9 @@ export const MODEL_PRICE_ALIASES: Record<string, string> = {
   "antigravity-claude-sonnet-4-5": "claude-sonnet-4-5",
   "antigravity-gemini-3-flash": "gemini-3-flash-preview",
   "antigravity-gemini-3-pro": "gemini-3-pro-preview",
+  "claude-opus-5-5-high": "claude-opus-5-5",
+  "claude-opus-5-5-low": "claude-opus-5-5",
+  "claude-opus-5-5-medium": "claude-opus-5-5",
   "deepseek-r1-0528": "deepseek-r1",
   "duo-chat-gpt-5-2-codex": "gpt-5.2-codex",
   "duo-chat-haiku-4-5": "claude-haiku-4-5",
@@ -56,6 +59,8 @@ export const MODEL_PRICE_ALIASES: Record<string, string> = {
   "o3-full": "o3",
   "star-gemini-3-flash": "gemini-3-flash-preview",
   "star-gemini-3.5-flash": "gemini-3.5-flash",
+  "zai-glm-5-3": "glm-5.3",
+  "zai-glm-5-3-flash": "glm-5.3-flash",
 };
 
 const MODEL_PROVIDER_PREFIXES = [
@@ -64,6 +69,7 @@ const MODEL_PROVIDER_PREFIXES = [
   "openai/",
   "google/",
   "z-ai/",
+  "mistral-vibe-relay/",
 ];
 
 export function normalizeModelPriceName(modelName: string) {

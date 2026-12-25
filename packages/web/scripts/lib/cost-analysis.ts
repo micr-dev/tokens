@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import type { PublishedUsagePayload } from "../../../cli/src/lib/export";
-import { getProviderTitle } from "../../lib/analytics";
+import { getProviderTitle, storesCacheSeparately } from "../../lib/analytics";
 import {
   priceModelUsage,
   type BillableTokens,
@@ -37,7 +37,7 @@ interface ModelAccumulator {
 }
 
 // Loaders disagree on where cache tokens live, so split them per harness:
-// - omp reports input/output without cache reads/writes
+// - omp and other report input/output without cache reads/writes
 //   (total = input + output + cache.input + cache.output);
 // - cursor and capy include both cache reads and writes in input;
 // - every other loader folds cache reads into input and cache writes into output.
@@ -49,7 +49,7 @@ export function splitBillableTokens(
   const cacheRead = tokens.cache.input;
   const cacheWrite = tokens.cache.output;
 
-  if (provider === "omp") {
+  if (storesCacheSeparately(provider)) {
     return {
       input: tokens.input,
       cacheRead,

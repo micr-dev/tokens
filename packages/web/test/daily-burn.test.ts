@@ -192,7 +192,8 @@ test("model burn merges aliases across harnesses and families without losing unk
   const gpt = burn.layers.find((row) => row.title === "gpt-5.4")!;
   assert.deepEqual(gpt.values, [150, 40, 0, 0]);
   assert.equal(gpt.cache, 30);
-  assert.equal(gpt.input, 160);
+  // OMP publishes its 10 cached tokens outside input, so they are added back.
+  assert.equal(gpt.input, 170);
   assert.equal(gpt.activeDays, 2);
   assert.equal(gpt.longestStreak, 2);
   assert.equal(gpt.currentStreak, 0);
@@ -332,4 +333,72 @@ test("model family grouping maps creators and aliases to provider colors", () =>
   assert.equal(getModelFamily("Gemini 3.5 Flash (High)"), "Google");
   assert.equal(getModelFamily("sherlock-think-alpha"), "xAI");
   assert.equal(getModelFamily("openrouter/sherlock-think-alpha"), "xAI");
+});
+
+test("model family grouping resolves gateway, effort and source-tagged names", () => {
+  for (const [name, family] of [
+    ["mistral-5-0-flash", "Mistral"],
+    ["mistral-vibe-relay/mistral-5-0-flash", "Mistral"],
+    ["mistral-vibe-cli-latest [beale]", "Mistral"],
+    ["mistral-vibe-relay/deepseek-v4-1-flash-1017", "DeepSeek"],
+    ["zai-glm-5-3 (est.)", "Z.AI"],
+    ["zai-glm-5-3-flash-vibe-free", "Z.AI"],
+  ]) {
+    assert.equal(getModelFamily(name), family, name);
+  }
+
+  const day = createDay("2026-01-01", 90);
+  day.breakdown = [
+    "claude-opus-5-5",
+    "claude-opus-5-5-high",
+    "deepseek-v4-1-flash-1017",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "deepseek-v4-1-flash-1017 [beale]",
+    "zai-glm-5-3",
+    "glm5.3",
+    "zai-glm-5-3-flash-vibe-free",
+    "zen-muse-spark-1.3-contributor-free",
+  ].map((name) => ({
+    name,
+    tokens: createDay(day.date, 10).breakdown[0].tokens,
+  }));
+  const models = buildModelBurnSeries({
+    version: "1",
+    start: day.date,
+    end: day.date,
+    updatedAt: day.date,
+    providers: [createProvider("opencode", [day])],
+  });
+
+  assert.deepEqual(
+    Object.fromEntries(models.map((row) => [row.title, row.daily[0].total])),
+    {
+      "claude-5.5-opus": 20,
+      "deepseek-v4.1-flash": 20,
+      // Imported usage keeps its source tag and its own row.
+      "deepseek-v4.1-flash [beale]": 10,
+      "glm-5.3": 20,
+      "glm-5.3-flash": 10,
+      "muse-spark-1.3-contributor": 10,
+    },
+  );
+});
+
+test("imported Other usage counts cached tokens as input in every grouping", () => {
+  const provider = createProvider("other", [createDay("2026-01-01", 100, 90)]);
+  const payload: PublishedUsagePayload = {
+    version: "1",
+    start: "2026-01-01",
+    end: "2026-01-01",
+    updatedAt: "2026-01-01",
+    providers: [provider],
+  };
+
+  for (const burn of [
+    buildDailyBurn([buildProviderAnalytics(provider)], 1),
+    buildSeriesBurn(buildModelBurnSeries(payload), 1),
+    buildSeriesBurn(buildModelBurnSeries(payload, "family"), 1),
+  ]) {
+    assert.equal(burn.layers[0].input, 100);
+  }
 });
