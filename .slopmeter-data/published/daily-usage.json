@@ -2,7 +2,7 @@
   "version": "2026-03-03",
   "start": "2025-07-11",
   "end": "2026-12-25",
-  "updatedAt": "2026-12-25T09:35:17.449Z",
+  "updatedAt": "2026-12-25T15:50:41.242Z",
   "providers": [
     {
       "provider": "codex",
@@ -22,13 +22,13 @@
         "recentMostUsedModel": {
           "name": "gpt-6.3-astra",
           "tokens": {
-            "input": 17425619583,
-            "output": 27280371,
+            "input": 17427418675,
+            "output": 27285065,
             "cache": {
-              "input": 17264159955,
+              "input": 17265893834,
               "output": 0
             },
-            "total": 17452899954
+            "total": 17454703740
           }
         },
         "streaks": {
@@ -10658,37 +10658,49 @@
         },
         {
           "date": "2026-12-25",
-          "input": 1569317,
-          "output": 4924,
+          "input": 9807040,
+          "output": 24471,
           "cache": {
-            "input": 1443313,
+            "input": 8965869,
             "output": 0
           },
-          "total": 1574241,
-          "displayValue": 1574241,
+          "total": 9831511,
+          "displayValue": 9831511,
           "breakdown": [
             {
               "name": "gpt-6.2-sol",
               "tokens": {
-                "input": 1493389,
-                "output": 4761,
+                "input": 6325235,
+                "output": 13151,
                 "cache": {
-                  "input": 1405757,
+                  "input": 6023713,
                   "output": 0
                 },
-                "total": 1498150
+                "total": 6338386
               }
             },
             {
               "name": "gpt-6.3-astra",
               "tokens": {
-                "input": 75928,
-                "output": 163,
+                "input": 1875020,
+                "output": 4857,
                 "cache": {
-                  "input": 37556,
+                  "input": 1771435,
                   "output": 0
                 },
-                "total": 76091
+                "total": 1879877
+              }
+            },
+            {
+              "name": "gpt-6.1-sol",
+              "tokens": {
+                "input": 1606785,
+                "output": 6463,
+                "cache": {
+                  "input": 1170721,
+                  "output": 0
+                },
+                "total": 1613248
               }
             }
           ]
@@ -14498,25 +14510,37 @@
         },
         {
           "date": "2026-12-25",
-          "input": 216406910,
-          "output": 17911195,
+          "input": 303163215,
+          "output": 21709169,
           "cache": {
-            "input": 216404873,
-            "output": 15890674
+            "input": 303160380,
+            "output": 19317877
           },
-          "total": 234318105,
-          "displayValue": 234318105,
+          "total": 324872384,
+          "displayValue": 324872384,
           "breakdown": [
             {
               "name": "claude-opus-5-6",
               "tokens": {
-                "input": 216406910,
-                "output": 17911195,
+                "input": 299819679,
+                "output": 21107467,
                 "cache": {
-                  "input": 216404873,
-                  "output": 15890674
+                  "input": 299816894,
+                  "output": 18750657
                 },
-                "total": 234318105
+                "total": 320927146
+              }
+            },
+            {
+              "name": "claude-sonnet-5-6",
+              "tokens": {
+                "input": 3343536,
+                "output": 601702,
+                "cache": {
+                  "input": 3343486,
+                  "output": 567220
+                },
+                "total": 3945238
               }
             }
           ]
@@ -14552,7 +14576,7 @@
         },
         "streaks": {
           "longest": 103,
-          "current": 6
+          "current": 7
         }
       },
       "daily": [
@@ -25891,6 +25915,43 @@
               }
             }
           ]
+        },
+        {
+          "date": "2026-12-25",
+          "input": 68587311,
+          "output": 54327,
+          "cache": {
+            "input": 67090559,
+            "output": 0
+          },
+          "total": 68641638,
+          "displayValue": 68641638,
+          "breakdown": [
+            {
+              "name": "gemini-4-neon",
+              "tokens": {
+                "input": 62746377,
+                "output": 41052,
+                "cache": {
+                  "input": 61429119,
+                  "output": 0
+                },
+                "total": 62787429
+              }
+            },
+            {
+              "name": "deepseek-v4.1-flash-free",
+              "tokens": {
+                "input": 5840934,
+                "output": 13275,
+                "cache": {
+                  "input": 5661440,
+                  "output": 0
+                },
+                "total": 5854209
+              }
+            }
+          ]
         }
       ]
     },
@@ -25900,25 +25961,25 @@
         "mostUsedModel": {
           "name": "gemini-4-neon",
           "tokens": {
-            "input": 4461243610,
-            "output": 22427742,
+            "input": 5699528195,
+            "output": 29074935,
             "cache": {
-              "input": 4187206591,
+              "input": 5340740208,
               "output": 0
             },
-            "total": 4483671352
+            "total": 5728603130
           }
         },
         "recentMostUsedModel": {
           "name": "gemini-4-neon",
           "tokens": {
-            "input": 4271773084,
-            "output": 20612806,
+            "input": 5510057669,
+            "output": 27259999,
             "cache": {
-              "input": 4017638203,
+              "input": 5171171820,
               "output": 0
             },
-            "total": 4292385890
+            "total": 5537317668
           }
         },
         "streaks": {
@@ -30166,50 +30227,50 @@
         },
         {
           "date": "2026-12-11",
-          "input": 262922178,
-          "output": 1550971,
+          "input": 348980482,
+          "output": 2056737,
           "cache": {
-            "input": 243932224,
+            "input": 323768385,
             "output": 0
           },
-          "total": 264473149,
-          "displayValue": 264473149,
+          "total": 351037219,
+          "displayValue": 351037219,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 262922178,
-                "output": 1550971,
+                "input": 348980482,
+                "output": 2056737,
                 "cache": {
-                  "input": 243932224,
+                  "input": 323768385,
                   "output": 0
                 },
-                "total": 264473149
+                "total": 351037219
               }
             }
           ]
         },
         {
           "date": "2026-12-12",
-          "input": 887613415,
-          "output": 4098549,
+          "input": 987843788,
+          "output": 4421731,
           "cache": {
-            "input": 847099139,
+            "input": 943156267,
             "output": 0
           },
-          "total": 891711964,
-          "displayValue": 891711964,
+          "total": 992265519,
+          "displayValue": 992265519,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 885787257,
-                "output": 4058459,
+                "input": 986017630,
+                "output": 4381641,
                 "cache": {
-                  "input": 845442753,
+                  "input": 941499881,
                   "output": 0
                 },
-                "total": 889845716
+                "total": 990399271
               }
             },
             {
@@ -30240,25 +30301,25 @@
         },
         {
           "date": "2026-12-13",
-          "input": 430910531,
-          "output": 1325869,
+          "input": 541327956,
+          "output": 1598817,
           "cache": {
-            "input": 405126753,
+            "input": 509122162,
             "output": 0
           },
-          "total": 432236400,
-          "displayValue": 432236400,
+          "total": 542926773,
+          "displayValue": 542926773,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 407756197,
-                "output": 1269222,
+                "input": 518173622,
+                "output": 1542170,
                 "cache": {
-                  "input": 384077732,
+                  "input": 488073141,
                   "output": 0
                 },
-                "total": 409025419
+                "total": 519715792
               }
             },
             {
@@ -30289,25 +30350,25 @@
         },
         {
           "date": "2026-12-14",
-          "input": 161444443,
-          "output": 630470,
+          "input": 199621006,
+          "output": 768116,
           "cache": {
-            "input": 149505514,
+            "input": 184709930,
             "output": 0
           },
-          "total": 162074913,
-          "displayValue": 162074913,
+          "total": 200389122,
+          "displayValue": 200389122,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 142468769,
-                "output": 486560,
+                "input": 180645332,
+                "output": 624206,
                 "cache": {
-                  "input": 131893474,
+                  "input": 167097890,
                   "output": 0
                 },
-                "total": 142955329
+                "total": 181269538
               }
             },
             {
@@ -30338,25 +30399,25 @@
         },
         {
           "date": "2026-12-15",
-          "input": 200215134,
-          "output": 997027,
+          "input": 304698908,
+          "output": 1276746,
           "cache": {
-            "input": 186423230,
+            "input": 280957397,
             "output": 0
           },
-          "total": 201212161,
-          "displayValue": 201212161,
+          "total": 305975654,
+          "displayValue": 305975654,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 200122758,
-                "output": 987916,
+                "input": 304606532,
+                "output": 1267635,
                 "cache": {
-                  "input": 186369750,
+                  "input": 280903917,
                   "output": 0
                 },
-                "total": 201110674
+                "total": 305874167
               }
             },
             {
@@ -30375,50 +30436,50 @@
         },
         {
           "date": "2026-12-16",
-          "input": 196543413,
-          "output": 881572,
+          "input": 286309815,
+          "output": 1169543,
           "cache": {
-            "input": 186457342,
+            "input": 270344950,
             "output": 0
           },
-          "total": 197424985,
-          "displayValue": 197424985,
+          "total": 287479358,
+          "displayValue": 287479358,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 196543413,
-                "output": 881572,
+                "input": 286309815,
+                "output": 1169543,
                 "cache": {
-                  "input": 186457342,
+                  "input": 270344950,
                   "output": 0
                 },
-                "total": 197424985
+                "total": 287479358
               }
             }
           ]
         },
         {
           "date": "2026-12-17",
-          "input": 259482832,
-          "output": 1025899,
+          "input": 343336272,
+          "output": 1293736,
           "cache": {
-            "input": 245699378,
+            "input": 325969923,
             "output": 0
           },
-          "total": 260508731,
-          "displayValue": 260508731,
+          "total": 344630008,
+          "displayValue": 344630008,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 259188369,
-                "output": 1004320,
+                "input": 343041809,
+                "output": 1272157,
                 "cache": {
-                  "input": 245538390,
+                  "input": 325808935,
                   "output": 0
                 },
-                "total": 260192689
+                "total": 344313966
               }
             },
             {
@@ -30437,25 +30498,25 @@
         },
         {
           "date": "2026-12-18",
-          "input": 178421105,
-          "output": 804061,
+          "input": 314764205,
+          "output": 1279106,
           "cache": {
-            "input": 169988057,
+            "input": 301454920,
             "output": 0
           },
-          "total": 179225166,
-          "displayValue": 179225166,
+          "total": 316043311,
+          "displayValue": 316043311,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 178253896,
-                "output": 791638,
+                "input": 314596996,
+                "output": 1266683,
                 "cache": {
-                  "input": 169888724,
+                  "input": 301355587,
                   "output": 0
                 },
-                "total": 179045534
+                "total": 315863679
               }
             },
             {
@@ -30474,25 +30535,25 @@
         },
         {
           "date": "2026-12-19",
-          "input": 224705495,
-          "output": 1048884,
+          "input": 343469662,
+          "output": 1411269,
           "cache": {
-            "input": 212453454,
+            "input": 326428510,
             "output": 0
           },
-          "total": 225754379,
-          "displayValue": 225754379,
+          "total": 344880931,
+          "displayValue": 344880931,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 200216252,
-                "output": 811549,
+                "input": 318980419,
+                "output": 1173934,
                 "cache": {
-                  "input": 189410242,
+                  "input": 303385298,
                   "output": 0
                 },
-                "total": 201027801
+                "total": 320154353
               }
             },
             {
@@ -30511,50 +30572,50 @@
         },
         {
           "date": "2026-12-20",
-          "input": 19247986,
-          "output": 110886,
+          "input": 25970385,
+          "output": 129634,
           "cache": {
-            "input": 16597831,
+            "input": 22345502,
             "output": 0
           },
-          "total": 19358872,
-          "displayValue": 19358872,
+          "total": 26100019,
+          "displayValue": 26100019,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 19247986,
-                "output": 110886,
+                "input": 25970385,
+                "output": 129634,
                 "cache": {
-                  "input": 16597831,
+                  "input": 22345502,
                   "output": 0
                 },
-                "total": 19358872
+                "total": 26100019
               }
             }
           ]
         },
         {
           "date": "2026-12-21",
-          "input": 346718371,
-          "output": 2353644,
+          "input": 383044290,
+          "output": 2440668,
           "cache": {
-            "input": 326997351,
+            "input": 358461092,
             "output": 0
           },
-          "total": 349072015,
-          "displayValue": 349072015,
+          "total": 385484958,
+          "displayValue": 385484958,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 332241360,
-                "output": 2250777,
+                "input": 368567279,
+                "output": 2337801,
                 "cache": {
-                  "input": 314412538,
+                  "input": 345876279,
                   "output": 0
                 },
-                "total": 334492137
+                "total": 370905080
               }
             },
             {
@@ -30585,50 +30646,50 @@
         },
         {
           "date": "2026-12-22",
-          "input": 119352476,
-          "output": 392381,
+          "input": 153440663,
+          "output": 474584,
           "cache": {
-            "input": 106316582,
+            "input": 134025198,
             "output": 0
           },
-          "total": 119744857,
-          "displayValue": 119744857,
+          "total": 153915247,
+          "displayValue": 153915247,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 119352476,
-                "output": 392381,
+                "input": 153440663,
+                "output": 474584,
                 "cache": {
-                  "input": 106316582,
+                  "input": 134025198,
                   "output": 0
                 },
-                "total": 119744857
+                "total": 153915247
               }
             }
           ]
         },
         {
           "date": "2026-12-23",
-          "input": 171720659,
-          "output": 905261,
+          "input": 226447943,
+          "output": 1109750,
           "cache": {
-            "input": 153219049,
+            "input": 204701341,
             "output": 0
           },
-          "total": 172625920,
-          "displayValue": 172625920,
+          "total": 227557693,
+          "displayValue": 227557693,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 168696287,
-                "output": 836234,
+                "input": 223423571,
+                "output": 1040723,
                 "cache": {
-                  "input": 150993893,
+                  "input": 202476185,
                   "output": 0
                 },
-                "total": 169532521
+                "total": 224464294
               }
             },
             {
@@ -30659,25 +30720,25 @@
         },
         {
           "date": "2026-12-24",
-          "input": 118025784,
-          "output": 661737,
+          "input": 147800609,
+          "output": 756708,
           "cache": {
-            "input": 107824000,
+            "input": 134085629,
             "output": 0
           },
-          "total": 118687521,
-          "displayValue": 118687521,
+          "total": 148557317,
+          "displayValue": 148557317,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 91673608,
-                "output": 554562,
+                "input": 121448433,
+                "output": 649533,
                 "cache": {
-                  "input": 82686418,
+                  "input": 108948047,
                   "output": 0
                 },
-                "total": 92228170
+                "total": 122097966
               }
             },
             {
@@ -30720,25 +30781,73 @@
         },
         {
           "date": "2026-12-25",
-          "input": 80548332,
-          "output": 513521,
+          "input": 292944553,
+          "output": 3882956,
           "cache": {
-            "input": 77523192,
+            "input": 272116705,
             "output": 0
           },
-          "total": 81061853,
-          "displayValue": 81061853,
+          "total": 296827509,
+          "displayValue": 296827509,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 80548332,
-                "output": 513521,
+                "input": 289100755,
+                "output": 3760780,
                 "cache": {
-                  "input": 77523192,
+                  "input": 269165507,
                   "output": 0
                 },
-                "total": 81061853
+                "total": 292861535
+              }
+            },
+            {
+              "name": "gemini-4-hydrogen-tiered-high",
+              "tokens": {
+                "input": 1374970,
+                "output": 95831,
+                "cache": {
+                  "input": 887350,
+                  "output": 0
+                },
+                "total": 1470801
+              }
+            },
+            {
+              "name": "gemini-4-helium",
+              "tokens": {
+                "input": 1380795,
+                "output": 12777,
+                "cache": {
+                  "input": 1218626,
+                  "output": 0
+                },
+                "total": 1393572
+              }
+            },
+            {
+              "name": "gemini-4-hydrogen",
+              "tokens": {
+                "input": 1035311,
+                "output": 13317,
+                "cache": {
+                  "input": 833136,
+                  "output": 0
+                },
+                "total": 1048628
+              }
+            },
+            {
+              "name": "claude-opus-5-5-high",
+              "tokens": {
+                "input": 52722,
+                "output": 251,
+                "cache": {
+                  "input": 12086,
+                  "output": 0
+                },
+                "total": 52973
               }
             }
           ]
@@ -32735,25 +32844,25 @@
         },
         {
           "date": "2026-12-25",
-          "input": 140228393,
-          "output": 515407,
+          "input": 179765047,
+          "output": 704305,
           "cache": {
-            "input": 120031986,
+            "input": 157956338,
             "output": 0
           },
-          "total": 140743800,
-          "displayValue": 140743800,
+          "total": 180469352,
+          "displayValue": 180469352,
           "breakdown": [
             {
               "name": "mistral-vibe-relay/mistral-5-0-flash",
               "tokens": {
-                "input": 140228393,
-                "output": 515407,
+                "input": 179765047,
+                "output": 704305,
                 "cache": {
-                  "input": 120031986,
+                  "input": 157956338,
                   "output": 0
                 },
-                "total": 140743800
+                "total": 180469352
               }
             }
           ]
@@ -32766,30 +32875,30 @@
         "mostUsedModel": {
           "name": "google/gemini-4-neon",
           "tokens": {
-            "input": 2026895488,
-            "output": 14739478,
+            "input": 2037992813,
+            "output": 14862066,
             "cache": {
-              "input": 1863496290,
+              "input": 1871045446,
               "output": 0
             },
-            "total": 2041634966
+            "total": 2052854879
           }
         },
         "recentMostUsedModel": {
           "name": "google/gemini-4-neon",
           "tokens": {
-            "input": 2026895488,
-            "output": 14739478,
+            "input": 2037992813,
+            "output": 14862066,
             "cache": {
-              "input": 1863496290,
+              "input": 1871045446,
               "output": 0
             },
-            "total": 2041634966
+            "total": 2052854879
           }
         },
         "streaks": {
-          "longest": 27,
-          "current": 27
+          "longest": 28,
+          "current": 28
         }
       },
       "daily": [
@@ -34124,6 +34233,43 @@
                   "output": 0
                 },
                 "total": 142145
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "input": 11722806,
+          "output": 123411,
+          "cache": {
+            "input": 7981028,
+            "output": 0
+          },
+          "total": 11846217,
+          "displayValue": 11846217,
+          "breakdown": [
+            {
+              "name": "google/gemini-4-neon",
+              "tokens": {
+                "input": 11097325,
+                "output": 122588,
+                "cache": {
+                  "input": 7549156,
+                  "output": 0
+                },
+                "total": 11219913
+              }
+            },
+            {
+              "name": "particle/particle-1",
+              "tokens": {
+                "input": 625481,
+                "output": 823,
+                "cache": {
+                  "input": 431872,
+                  "output": 0
+                },
+                "total": 626304
               }
             }
           ]
