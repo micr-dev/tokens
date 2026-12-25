@@ -101,6 +101,14 @@
   command: bun test packages/web/test/usage.test.ts --test-name-pattern 'exact per-model costs'
   tags: [implemented]
 
+- label: the Models tab shows a creator row at 0.5% of all-time or 1% of last-30-day usage, so newly adopted vendors such as Mistral appear
+  command: bun test packages/web/test/analytics.test.ts --test-name-pattern 'newly adopted vendor'
+  tags: [implemented]
+
+- label: Details input includes cached tokens for harnesses that publish them separately (omp, other)
+  command: bun test packages/web/test/daily-burn.test.ts --test-name-pattern 'imported Other usage'
+  tags: [implemented]
+
 - label: Details groups daily usage by harness, canonical model, or creator family; known aliases use provider colors and unknown models remain distinct with a neutral color
   command: bun test packages/web/test/daily-burn.test.ts --test-name-pattern 'model family grouping' && grep -Fq 'aria-label="Usage grouping"' packages/web/app/svg-usage.tsx
   tags: [implemented]

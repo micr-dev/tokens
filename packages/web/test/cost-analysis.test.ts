@@ -6,7 +6,10 @@ import {
   priceModelUsage,
   type ModelPricer,
 } from "../lib/model-prices";
-import { buildPublishedCostPayload } from "../scripts/lib/cost-analysis";
+import {
+  buildPublishedCostPayload,
+  splitBillableTokens,
+} from "../scripts/lib/cost-analysis";
 
 // Fixed per-million test prices, so these tests check the bucket split and
 // aggregation independently of the price database.
@@ -279,4 +282,35 @@ test("priceModelUsage maps naming variants without guessing unknown models", () 
   );
   assert.equal(priceModelUsage("kimi-k2.5-free", "2026-10-15", tokens), 0);
   assert.equal(priceModelUsage("mystery-model", "2026-10-15", tokens), null);
+});
+
+test("gateway and effort spellings are priced as the model they serve", () => {
+  const tokens = { input: 1_000, cacheRead: 0, cacheWrite: 0, output: 100 };
+
+  for (const [name, base] of [
+    ["claude-opus-5-5-high", "claude-opus-5-5"],
+    ["zai-glm-5-3", "glm-5.3"],
+  ]) {
+    const expected = priceModelUsage(base, "2026-12-20", tokens);
+
+    assert.ok(expected, base);
+    assert.equal(priceModelUsage(name, "2026-12-20", tokens), expected);
+  }
+
+  assert.equal(
+    normalizeModelPriceName("mistral-vibe-relay/mistral-5-0-flash"),
+    "mistral-5-0-flash",
+  );
+});
+
+test("imported Other usage bills uncached input that sits outside its cache", () => {
+  assert.deepEqual(
+    splitBillableTokens("other", {
+      input: 80,
+      output: 20,
+      cache: { input: 900, output: 0 },
+      total: 1_000,
+    }),
+    { input: 80, cacheRead: 900, cacheWrite: 0, output: 20 },
+  );
 });
