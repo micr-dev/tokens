@@ -1,14 +1,14 @@
 {
   "version": "2026-10-21",
-  "generatedAt": "2026-12-27T03:52:17.004Z",
+  "generatedAt": "2026-12-27T09:33:10.251Z",
   "source": "tokens.micr.dev published daily usage, priced per model and day with @pydantic/genai-prices",
   "dateRange": {
     "start": "2025-06-07",
     "end": "2026-12-27"
   },
-  "grandTotalTokens": 321621293809,
-  "harnessTotalCostUsd": 137524.3,
-  "modelTotalCostUsd": 137524.3,
+  "grandTotalTokens": 321670226435,
+  "harnessTotalCostUsd": 137552.21,
+  "modelTotalCostUsd": 137552.21,
   "coverageNote": "API-price equivalent for this token usage. Most or all of these tokens were used through subscription plans rather than metered API billing.",
   "harnesses": [
     {
@@ -17,11 +17,11 @@
       "activeDays": 111,
       "firstDate": "2025-11-30",
       "lastDate": "2026-12-27",
-      "totalCostUsd": 16086.150389596996,
-      "totalTokens": 32909929856,
-      "inputTokens": 32022665231,
-      "outputTokens": 887264625,
-      "cacheReadTokens": 32014254229,
+      "totalCostUsd": 16106.547417196996,
+      "totalTokens": 32946417317,
+      "inputTokens": 32057030274,
+      "outputTokens": 889387043,
+      "cacheReadTokens": 32048618942,
       "monthly": [
         {
           "month": "2025-11",
@@ -88,11 +88,11 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 12938056900,
-          "outputTokens": 456377025,
-          "cacheReadTokens": 12937619603,
-          "totalTokens": 13394433925,
-          "costUsd": 5862.514579854999,
+          "inputTokens": 12972421943,
+          "outputTokens": 458499443,
+          "cacheReadTokens": 12971984316,
+          "totalTokens": 13430921386,
+          "costUsd": 5882.911607454999,
           "activeDays": 24
         }
       ]
@@ -100,14 +100,14 @@
     {
       "id": "codex",
       "label": "Codex",
-      "activeDays": 289,
+      "activeDays": 290,
       "firstDate": "2026-03-11",
-      "lastDate": "2026-12-26",
-      "totalCostUsd": 70693.70172834997,
-      "totalTokens": 142701919265,
-      "inputTokens": 142379711213,
-      "outputTokens": 322200683,
-      "cacheReadTokens": 138894837372,
+      "lastDate": "2026-12-27",
+      "totalCostUsd": 70693.78865874997,
+      "totalTokens": 142702021908,
+      "inputTokens": 142379813003,
+      "outputTokens": 322201536,
+      "cacheReadTokens": 138894903256,
       "monthly": [
         {
           "month": "2026-03",
@@ -192,12 +192,12 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 26905823958,
-          "outputTokens": 40844226,
-          "cacheReadTokens": 26637888821,
-          "totalTokens": 26946668184,
-          "costUsd": 11729.684569549989,
-          "activeDays": 26
+          "inputTokens": 26905925748,
+          "outputTokens": 40845079,
+          "cacheReadTokens": 26637954705,
+          "totalTokens": 26946770827,
+          "costUsd": 11729.77149994999,
+          "activeDays": 27
         }
       ]
     },
@@ -207,11 +207,11 @@
       "activeDays": 150,
       "firstDate": "2025-12-08",
       "lastDate": "2026-12-27",
-      "totalCostUsd": 3101.0250440199998,
-      "totalTokens": 8694373838,
-      "inputTokens": 8635409116,
-      "outputTokens": 58964722,
-      "cacheReadTokens": 7912585746,
+      "totalCostUsd": 3108.1929177699994,
+      "totalTokens": 8705515059,
+      "inputTokens": 8646418613,
+      "outputTokens": 59096446,
+      "cacheReadTokens": 7922352931,
       "monthly": [
         {
           "month": "2025-12",
@@ -314,11 +314,11 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 6126112952,
-          "outputTokens": 30939096,
-          "cacheReadTokens": 5750681416,
-          "totalTokens": 6157052048,
-          "costUsd": 2444.1801316250003,
+          "inputTokens": 6137122449,
+          "outputTokens": 31070820,
+          "cacheReadTokens": 5760448601,
+          "totalTokens": 6168193269,
+          "costUsd": 2451.348005375,
           "activeDays": 25
         }
       ]
@@ -451,11 +451,11 @@
       "activeDays": 74,
       "firstDate": "2026-10-15",
       "lastDate": "2026-12-27",
-      "totalCostUsd": 536.8616277499999,
-      "totalTokens": 7549355698,
-      "inputTokens": 7531716241,
-      "outputTokens": 17639457,
-      "cacheReadTokens": 7251722101,
+      "totalCostUsd": 537.1186448999998,
+      "totalTokens": 7550556999,
+      "inputTokens": 7532911880,
+      "outputTokens": 17645119,
+      "cacheReadTokens": 7252739924,
       "monthly": [
         {
           "month": "2026-10",
@@ -477,11 +477,11 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 2610853438,
-          "outputTokens": 7156882,
-          "cacheReadTokens": 2514931957,
-          "totalTokens": 2618010320,
-          "costUsd": 156.23560371000005,
+          "inputTokens": 2612049077,
+          "outputTokens": 7162544,
+          "cacheReadTokens": 2515949780,
+          "totalTokens": 2619211621,
+          "costUsd": 156.49262086000005,
           "activeDays": 27
         }
       ]
@@ -1268,11 +1268,11 @@
     },
     {
       "name": "gemini-4-neon",
-      "totalCostUsd": 2705.01421965,
-      "totalTokens": 6753580356,
-      "inputTokens": 6720195866,
-      "outputTokens": 33384490,
-      "cacheReadTokens": 6300470431,
+      "totalCostUsd": 2712.1820933999998,
+      "totalTokens": 6764721577,
+      "inputTokens": 6731205363,
+      "outputTokens": 33516214,
+      "cacheReadTokens": 6310237616,
       "monthsActive": 2,
       "monthly": [
         {
@@ -1285,21 +1285,21 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 6267739678,
-          "outputTokens": 30431865,
-          "cacheReadTokens": 5879398701,
-          "totalTokens": 6298171543,
-          "costUsd": 2503.4107111499998
+          "inputTokens": 6278749175,
+          "outputTokens": 30563589,
+          "cacheReadTokens": 5889165886,
+          "totalTokens": 6309312764,
+          "costUsd": 2510.5785848999994
         }
       ]
     },
     {
       "name": "gpt-6.2-sol",
-      "totalCostUsd": 1967.3638277,
-      "totalTokens": 14272813981,
-      "inputTokens": 14253868766,
-      "outputTokens": 18945215,
-      "cacheReadTokens": 14068329397,
+      "totalCostUsd": 1967.4507581,
+      "totalTokens": 14272916624,
+      "inputTokens": 14253970556,
+      "outputTokens": 18946068,
+      "cacheReadTokens": 14068395281,
       "monthsActive": 2,
       "monthly": [
         {
@@ -1312,11 +1312,30 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 7086336077,
-          "outputTokens": 8140988,
-          "cacheReadTokens": 7008246197,
-          "totalTokens": 7094477065,
-          "costUsd": 938.4142597000003
+          "inputTokens": 7086437867,
+          "outputTokens": 8141841,
+          "cacheReadTokens": 7008312081,
+          "totalTokens": 7094579708,
+          "costUsd": 938.5011901000004
+        }
+      ]
+    },
+    {
+      "name": "claude-opus-5-6",
+      "totalCostUsd": 1895.9987675999996,
+      "totalTokens": 3457104232,
+      "inputTokens": 3273745984,
+      "outputTokens": 183358248,
+      "cacheReadTokens": 3273715643,
+      "monthsActive": 1,
+      "monthly": [
+        {
+          "month": "2026-12",
+          "inputTokens": 3273745984,
+          "outputTokens": 183358248,
+          "cacheReadTokens": 3273715643,
+          "totalTokens": 3457104232,
+          "costUsd": 1895.9987675999996
         }
       ]
     },
@@ -1344,25 +1363,6 @@
           "cacheReadTokens": 68576936,
           "totalTokens": 72086350,
           "costUsd": 69.621749
-        }
-      ]
-    },
-    {
-      "name": "claude-opus-5-6",
-      "totalCostUsd": 1875.6017399999998,
-      "totalTokens": 3420616771,
-      "inputTokens": 3239380941,
-      "outputTokens": 181235830,
-      "cacheReadTokens": 3239350930,
-      "monthsActive": 1,
-      "monthly": [
-        {
-          "month": "2026-12",
-          "inputTokens": 3239380941,
-          "outputTokens": 181235830,
-          "cacheReadTokens": 3239350930,
-          "totalTokens": 3420616771,
-          "costUsd": 1875.6017399999998
         }
       ]
     },
@@ -1748,11 +1748,11 @@
     },
     {
       "name": "gpt-6.1-terra",
-      "totalCostUsd": 478.78277659999986,
-      "totalTokens": 5945834739,
-      "inputTokens": 5481028854,
-      "outputTokens": 6869757,
-      "cacheReadTokens": 5783716832,
+      "totalCostUsd": 479.0397937499999,
+      "totalTokens": 5947036040,
+      "inputTokens": 5482224493,
+      "outputTokens": 6875419,
+      "cacheReadTokens": 5784734655,
       "monthsActive": 3,
       "monthly": [
         {
@@ -1773,11 +1773,11 @@
         },
         {
           "month": "2026-12",
-          "inputTokens": 1958746095,
-          "outputTokens": 2204493,
-          "cacheReadTokens": 1907385696,
-          "totalTokens": 1960950588,
-          "costUsd": 157.75214880000007
+          "inputTokens": 1959941734,
+          "outputTokens": 2210155,
+          "cacheReadTokens": 1908403519,
+          "totalTokens": 1962151889,
+          "costUsd": 158.00916595000007
         }
       ]
     },
@@ -7311,12 +7311,12 @@
     },
     {
       "month": "2026-12",
-      "inputTokens": 60398343296,
-      "outputTokens": 620507842,
-      "cacheReadTokens": 61440734679,
-      "totalTokens": 63544519810,
-      "costUsd": 21981.36977081799,
-      "activeDays": 158
+      "inputTokens": 60445015265,
+      "outputTokens": 622768499,
+      "cacheReadTokens": 61485950284,
+      "totalTokens": 63593452436,
+      "costUsd": 22009.278619717985,
+      "activeDays": 159
     }
   ],
   "modelWarnings": [
