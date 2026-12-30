@@ -1,8 +1,8 @@
 {
   "version": "2026-03-03",
   "start": "2025-07-11",
-  "end": "2026-12-29",
-  "updatedAt": "2026-12-29T21:43:38.620Z",
+  "end": "2026-12-30",
+  "updatedAt": "2026-12-30T03:45:05.223Z",
   "providers": [
     {
       "provider": "codex",
@@ -22,18 +22,18 @@
         "recentMostUsedModel": {
           "name": "gpt-6.3-astra",
           "tokens": {
-            "input": 21188488239,
-            "output": 33617995,
+            "input": 21518076351,
+            "output": 34265337,
             "cache": {
-              "input": 20978388672,
+              "input": 21303722366,
               "output": 0
             },
-            "total": 21222106234
+            "total": 21552341688
           }
         },
         "streaks": {
           "longest": 165,
-          "current": 44
+          "current": 45
         }
       },
       "daily": [
@@ -10866,25 +10866,25 @@
         },
         {
           "date": "2026-12-29",
-          "input": 481005470,
-          "output": 888568,
+          "input": 618456714,
+          "output": 1191289,
           "cache": {
-            "input": 474106972,
+            "input": 609222933,
             "output": 0
           },
-          "total": 481894038,
-          "displayValue": 481894038,
+          "total": 619648003,
+          "displayValue": 619648003,
           "breakdown": [
             {
               "name": "gpt-6.3-astra",
               "tokens": {
-                "input": 471880173,
-                "output": 871924,
+                "input": 606523678,
+                "output": 1167365,
                 "cache": {
-                  "input": 465120137,
+                  "input": 597846731,
                   "output": 0
                 },
-                "total": 472752097
+                "total": 607691043
               }
             },
             {
@@ -10900,6 +10900,18 @@
               }
             },
             {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 2807739,
+                "output": 7280,
+                "cache": {
+                  "input": 2389367,
+                  "output": 0
+                },
+                "total": 2815019
+              }
+            },
+            {
               "name": "gpt-6.2-sol",
               "tokens": {
                 "input": 1701748,
@@ -10909,6 +10921,31 @@
                   "output": 0
                 },
                 "total": 1710227
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "input": 194944607,
+          "output": 351901,
+          "cache": {
+            "input": 192607100,
+            "output": 0
+          },
+          "total": 195296508,
+          "displayValue": 195296508,
+          "breakdown": [
+            {
+              "name": "gpt-6.3-astra",
+              "tokens": {
+                "input": 194944607,
+                "output": 351901,
+                "cache": {
+                  "input": 192607100,
+                  "output": 0
+                },
+                "total": 195296508
               }
             }
           ]
@@ -10933,18 +10970,18 @@
         "recentMostUsedModel": {
           "name": "claude-opus-5-5",
           "tokens": {
-            "input": 8993210353,
-            "output": 244971019,
+            "input": 8473612786,
+            "output": 239201724,
             "cache": {
-              "input": 8993128177,
-              "output": 218622696
+              "input": 8473533234,
+              "output": 213605510
             },
-            "total": 9238181372
+            "total": 8712814510
           }
         },
         "streaks": {
           "longest": 26,
-          "current": 9
+          "current": 10
         }
       },
       "daily": [
@@ -14854,25 +14891,25 @@
         },
         {
           "date": "2026-12-29",
-          "input": 583918688,
-          "output": 34122853,
+          "input": 675670342,
+          "output": 42656359,
           "cache": {
-            "input": 583912954,
-            "output": 29598634
+            "input": 675663696,
+            "output": 37329534
           },
-          "total": 618041541,
-          "displayValue": 618041541,
+          "total": 718326701,
+          "displayValue": 718326701,
           "breakdown": [
             {
               "name": "claude-opus-5-6",
               "tokens": {
-                "input": 581348002,
-                "output": 33775063,
+                "input": 673099656,
+                "output": 42308569,
                 "cache": {
-                  "input": 581342310,
-                  "output": 29275498
+                  "input": 673093052,
+                  "output": 37006398
                 },
-                "total": 615123065
+                "total": 715408225
               }
             },
             {
@@ -14888,6 +14925,31 @@
               }
             }
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "input": 90399531,
+          "output": 5499619,
+          "cache": {
+            "input": 90398697,
+            "output": 4799462
+          },
+          "total": 95899150,
+          "displayValue": 95899150,
+          "breakdown": [
+            {
+              "name": "claude-opus-5-6",
+              "tokens": {
+                "input": 90399531,
+                "output": 5499619,
+                "cache": {
+                  "input": 90398697,
+                  "output": 4799462
+                },
+                "total": 95899150
+              }
+            }
+          ]
         }
       ]
     },
@@ -14897,30 +14959,30 @@
         "mostUsedModel": {
           "name": "gemini-4-neon",
           "tokens": {
-            "input": 8548292954,
-            "output": 41654978,
+            "input": 8674552449,
+            "output": 42186588,
             "cache": {
-              "input": 8007325138,
+              "input": 8127595287,
               "output": 0
             },
-            "total": 8589947932
+            "total": 8716739037
           }
         },
         "recentMostUsedModel": {
           "name": "gemini-4-neon",
           "tokens": {
-            "input": 8095836766,
-            "output": 38702353,
+            "input": 8222096261,
+            "output": 39233963,
             "cache": {
-              "input": 7586253408,
+              "input": 7706523557,
               "output": 0
             },
-            "total": 8134539119
+            "total": 8261330224
           }
         },
         "streaks": {
-          "longest": 24,
-          "current": 24
+          "longest": 25,
+          "current": 25
         }
       },
       "daily": [
@@ -19877,25 +19939,50 @@
         },
         {
           "date": "2026-12-29",
-          "input": 176344878,
-          "output": 572714,
+          "input": 213430874,
+          "output": 780940,
           "cache": {
-            "input": 159007238,
+            "input": 193607079,
             "output": 0
           },
-          "total": 176917592,
-          "displayValue": 176917592,
+          "total": 214211814,
+          "displayValue": 214211814,
           "breakdown": [
             {
               "name": "gemini-4-neon",
               "tokens": {
-                "input": 176344878,
-                "output": 572714,
+                "input": 213430874,
+                "output": 780940,
                 "cache": {
-                  "input": 159007238,
+                  "input": 193607079,
                   "output": 0
                 },
-                "total": 176917592
+                "total": 214211814
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "input": 89173499,
+          "output": 323384,
+          "cache": {
+            "input": 85670308,
+            "output": 0
+          },
+          "total": 89496883,
+          "displayValue": 89496883,
+          "breakdown": [
+            {
+              "name": "gemini-4-neon",
+              "tokens": {
+                "input": 89173499,
+                "output": 323384,
+                "cache": {
+                  "input": 85670308,
+                  "output": 0
+                },
+                "total": 89496883
               }
             }
           ]
@@ -19920,13 +20007,13 @@
         "recentMostUsedModel": {
           "name": "google/gemini-4-neon",
           "tokens": {
-            "input": 2398538998,
-            "output": 18677670,
+            "input": 2387788883,
+            "output": 18616338,
             "cache": {
-              "input": 2224701881,
+              "input": 2215503107,
               "output": 0
             },
-            "total": 2417216668
+            "total": 2406405221
           }
         },
         "streaks": {
@@ -21492,14 +21579,14 @@
         },
         {
           "date": "2026-12-29",
-          "input": 1110987924,
-          "output": 6396240,
+          "input": 1112842704,
+          "output": 6397924,
           "cache": {
-            "input": 1087634738,
+            "input": 1089053746,
             "output": 0
           },
-          "total": 1117384164,
-          "displayValue": 1117384164,
+          "total": 1119240628,
+          "displayValue": 1119240628,
           "breakdown": [
             {
               "name": "deepseek/deepseek-v4.1-flash-1214-ads",
@@ -21526,6 +21613,18 @@
               }
             },
             {
+              "name": "particle/particle-1",
+              "tokens": {
+                "input": 1854780,
+                "output": 1684,
+                "cache": {
+                  "input": 1419008,
+                  "output": 0
+                },
+                "total": 1856464
+              }
+            },
+            {
               "name": "deepseek/deepseek-v4.1-flash-1214",
               "tokens": {
                 "input": 61186,
@@ -21535,6 +21634,2133 @@
                   "output": 0
                 },
                 "total": 64237
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "provider": "nanoclaw",
+      "insights": {
+        "mostUsedModel": {
+          "name": "gpt-6.1-terra",
+          "tokens": {
+            "input": 5395098952,
+            "output": 5985445,
+            "cache": {
+              "input": 5246442661,
+              "output": 0
+            },
+            "total": 5401084397
+          }
+        },
+        "recentMostUsedModel": {
+          "name": "gpt-6.1-terra",
+          "tokens": {
+            "input": 1902144436,
+            "output": 2158824,
+            "cache": {
+              "input": 1849336357,
+              "output": 0
+            },
+            "total": 1904303260
+          }
+        },
+        "streaks": {
+          "longest": 76,
+          "current": 76
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-10-15",
+          "input": 58915010,
+          "output": 432255,
+          "cache": {
+            "input": 55573248,
+            "output": 0
+          },
+          "total": 59347265,
+          "displayValue": 59347265,
+          "breakdown": [
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 58915010,
+                "output": 432255,
+                "cache": {
+                  "input": 55573248,
+                  "output": 0
+                },
+                "total": 59347265
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "input": 116093736,
+          "output": 891396,
+          "cache": {
+            "input": 110680192,
+            "output": 0
+          },
+          "total": 116985132,
+          "displayValue": 116985132,
+          "breakdown": [
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 116093736,
+                "output": 891396,
+                "cache": {
+                  "input": 110680192,
+                  "output": 0
+                },
+                "total": 116985132
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-17",
+          "input": 120818482,
+          "output": 942966,
+          "cache": {
+            "input": 114555648,
+            "output": 0
+          },
+          "total": 121761448,
+          "displayValue": 121761448,
+          "breakdown": [
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 120756415,
+                "output": 942928,
+                "cache": {
+                  "input": 114517120,
+                  "output": 0
+                },
+                "total": 121699343
+              }
+            },
+            {
+              "name": "gpt-6.1-sol",
+              "tokens": {
+                "input": 62067,
+                "output": 38,
+                "cache": {
+                  "input": 38528,
+                  "output": 0
+                },
+                "total": 62105
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-18",
+          "input": 87290677,
+          "output": 487693,
+          "cache": {
+            "input": 78820480,
+            "output": 0
+          },
+          "total": 87778370,
+          "displayValue": 87778370,
+          "breakdown": [
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 77053958,
+                "output": 464547,
+                "cache": {
+                  "input": 68931200,
+                  "output": 0
+                },
+                "total": 77518505
+              }
+            },
+            {
+              "name": "gpt-6.1-sol",
+              "tokens": {
+                "input": 9922141,
+                "output": 22679,
+                "cache": {
+                  "input": 9602816,
+                  "output": 0
+                },
+                "total": 9944820
+              }
+            },
+            {
+              "name": "gpt-reserve",
+              "tokens": {
+                "input": 314578,
+                "output": 467,
+                "cache": {
+                  "input": 286464,
+                  "output": 0
+                },
+                "total": 315045
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "input": 211446066,
+          "output": 1581723,
+          "cache": {
+            "input": 196641664,
+            "output": 0
+          },
+          "total": 213027789,
+          "displayValue": 213027789,
+          "breakdown": [
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 211446066,
+                "output": 1581723,
+                "cache": {
+                  "input": 196641664,
+                  "output": 0
+                },
+                "total": 213027789
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-20",
+          "input": 52457312,
+          "output": 260562,
+          "cache": {
+            "input": 45476480,
+            "output": 0
+          },
+          "total": 52717874,
+          "displayValue": 52717874,
+          "breakdown": [
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 51305830,
+                "output": 257978,
+                "cache": {
+                  "input": 44439552,
+                  "output": 0
+                },
+                "total": 51563808
+              }
+            },
+            {
+              "name": "gpt-6.1-sol",
+              "tokens": {
+                "input": 1151482,
+                "output": 2584,
+                "cache": {
+                  "input": 1036928,
+                  "output": 0
+                },
+                "total": 1154066
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-21",
+          "input": 117767741,
+          "output": 639646,
+          "cache": {
+            "input": 105892608,
+            "output": 0
+          },
+          "total": 118407387,
+          "displayValue": 118407387,
+          "breakdown": [
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 117767741,
+                "output": 639646,
+                "cache": {
+                  "input": 105892608,
+                  "output": 0
+                },
+                "total": 118407387
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "input": 87443985,
+          "output": 377004,
+          "cache": {
+            "input": 75606656,
+            "output": 0
+          },
+          "total": 87820989,
+          "displayValue": 87820989,
+          "breakdown": [
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 87443985,
+                "output": 377004,
+                "cache": {
+                  "input": 75606656,
+                  "output": 0
+                },
+                "total": 87820989
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "input": 62001845,
+          "output": 202174,
+          "cache": {
+            "input": 54856320,
+            "output": 0
+          },
+          "total": 62204019,
+          "displayValue": 62204019,
+          "breakdown": [
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 62001845,
+                "output": 202174,
+                "cache": {
+                  "input": 54856320,
+                  "output": 0
+                },
+                "total": 62204019
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-24",
+          "input": 126988206,
+          "output": 273145,
+          "cache": {
+            "input": 120834944,
+            "output": 0
+          },
+          "total": 127261351,
+          "displayValue": 127261351,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-sol",
+              "tokens": {
+                "input": 91278743,
+                "output": 139295,
+                "cache": {
+                  "input": 88502400,
+                  "output": 0
+                },
+                "total": 91418038
+              }
+            },
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 35709463,
+                "output": 133850,
+                "cache": {
+                  "input": 32332544,
+                  "output": 0
+                },
+                "total": 35843313
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "input": 135084063,
+          "output": 174178,
+          "cache": {
+            "input": 133648256,
+            "output": 0
+          },
+          "total": 135258241,
+          "displayValue": 135258241,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-sol",
+              "tokens": {
+                "input": 135084063,
+                "output": 174178,
+                "cache": {
+                  "input": 133648256,
+                  "output": 0
+                },
+                "total": 135258241
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "input": 189360636,
+          "output": 330325,
+          "cache": {
+            "input": 185138176,
+            "output": 0
+          },
+          "total": 189690961,
+          "displayValue": 189690961,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-sol",
+              "tokens": {
+                "input": 182729275,
+                "output": 313492,
+                "cache": {
+                  "input": 179112064,
+                  "output": 0
+                },
+                "total": 183042767
+              }
+            },
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 5638366,
+                "output": 16046,
+                "cache": {
+                  "input": 5415296,
+                  "output": 0
+                },
+                "total": 5654412
+              }
+            },
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 992995,
+                "output": 787,
+                "cache": {
+                  "input": 610816,
+                  "output": 0
+                },
+                "total": 993782
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-27",
+          "input": 156924240,
+          "output": 302720,
+          "cache": {
+            "input": 151447552,
+            "output": 0
+          },
+          "total": 157226960,
+          "displayValue": 157226960,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 122769642,
+                "output": 257325,
+                "cache": {
+                  "input": 117596544,
+                  "output": 0
+                },
+                "total": 123026967
+              }
+            },
+            {
+              "name": "gpt-6.1-sol",
+              "tokens": {
+                "input": 28979092,
+                "output": 18627,
+                "cache": {
+                  "input": 28883584,
+                  "output": 0
+                },
+                "total": 28997719
+              }
+            },
+            {
+              "name": "gpt-6-luna",
+              "tokens": {
+                "input": 5175506,
+                "output": 26768,
+                "cache": {
+                  "input": 4967424,
+                  "output": 0
+                },
+                "total": 5202274
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-28",
+          "input": 211823263,
+          "output": 144667,
+          "cache": {
+            "input": 204343168,
+            "output": 0
+          },
+          "total": 211967930,
+          "displayValue": 211967930,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 187124535,
+                "output": 133648,
+                "cache": {
+                  "input": 179920000,
+                  "output": 0
+                },
+                "total": 187258183
+              }
+            },
+            {
+              "name": "gpt-6.1-sol",
+              "tokens": {
+                "input": 24698728,
+                "output": 11019,
+                "cache": {
+                  "input": 24423168,
+                  "output": 0
+                },
+                "total": 24709747
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-29",
+          "input": 60343474,
+          "output": 49435,
+          "cache": {
+            "input": 53222144,
+            "output": 0
+          },
+          "total": 60392909,
+          "displayValue": 60392909,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 60343474,
+                "output": 49435,
+                "cache": {
+                  "input": 53222144,
+                  "output": 0
+                },
+                "total": 60392909
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "input": 55359557,
+          "output": 92807,
+          "cache": {
+            "input": 52189568,
+            "output": 0
+          },
+          "total": 55452364,
+          "displayValue": 55452364,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 55359557,
+                "output": 92807,
+                "cache": {
+                  "input": 52189568,
+                  "output": 0
+                },
+                "total": 55452364
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-10-31",
+          "input": 31843566,
+          "output": 50562,
+          "cache": {
+            "input": 29959424,
+            "output": 0
+          },
+          "total": 31894128,
+          "displayValue": 31894128,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 31843566,
+                "output": 50562,
+                "cache": {
+                  "input": 29959424,
+                  "output": 0
+                },
+                "total": 31894128
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-01",
+          "input": 24624192,
+          "output": 23042,
+          "cache": {
+            "input": 22701184,
+            "output": 0
+          },
+          "total": 24647234,
+          "displayValue": 24647234,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 24624192,
+                "output": 23042,
+                "cache": {
+                  "input": 22701184,
+                  "output": 0
+                },
+                "total": 24647234
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "input": 44050570,
+          "output": 71317,
+          "cache": {
+            "input": 41605504,
+            "output": 0
+          },
+          "total": 44121887,
+          "displayValue": 44121887,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 44050570,
+                "output": 71317,
+                "cache": {
+                  "input": 41605504,
+                  "output": 0
+                },
+                "total": 44121887
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-03",
+          "input": 35135204,
+          "output": 60746,
+          "cache": {
+            "input": 33897088,
+            "output": 0
+          },
+          "total": 35195950,
+          "displayValue": 35195950,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 30755007,
+                "output": 53486,
+                "cache": {
+                  "input": 29601280,
+                  "output": 0
+                },
+                "total": 30808493
+              }
+            },
+            {
+              "name": "gpt-6-astra",
+              "tokens": {
+                "input": 4380197,
+                "output": 7260,
+                "cache": {
+                  "input": 4295808,
+                  "output": 0
+                },
+                "total": 4387457
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-04",
+          "input": 12384863,
+          "output": 18453,
+          "cache": {
+            "input": 11196544,
+            "output": 0
+          },
+          "total": 12403316,
+          "displayValue": 12403316,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 12384863,
+                "output": 18453,
+                "cache": {
+                  "input": 11196544,
+                  "output": 0
+                },
+                "total": 12403316
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-05",
+          "input": 30443376,
+          "output": 54120,
+          "cache": {
+            "input": 29245312,
+            "output": 0
+          },
+          "total": 30497496,
+          "displayValue": 30497496,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 30443376,
+                "output": 54120,
+                "cache": {
+                  "input": 29245312,
+                  "output": 0
+                },
+                "total": 30497496
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-06",
+          "input": 17435553,
+          "output": 26669,
+          "cache": {
+            "input": 16134784,
+            "output": 0
+          },
+          "total": 17462222,
+          "displayValue": 17462222,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 17435553,
+                "output": 26669,
+                "cache": {
+                  "input": 16134784,
+                  "output": 0
+                },
+                "total": 17462222
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-07",
+          "input": 44227842,
+          "output": 70387,
+          "cache": {
+            "input": 43008000,
+            "output": 0
+          },
+          "total": 44298229,
+          "displayValue": 44298229,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 44227842,
+                "output": 70387,
+                "cache": {
+                  "input": 43008000,
+                  "output": 0
+                },
+                "total": 44298229
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-08",
+          "input": 153872282,
+          "output": 172437,
+          "cache": {
+            "input": 151631744,
+            "output": 0
+          },
+          "total": 154044719,
+          "displayValue": 154044719,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 153872282,
+                "output": 172437,
+                "cache": {
+                  "input": 151631744,
+                  "output": 0
+                },
+                "total": 154044719
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "input": 337703721,
+          "output": 343853,
+          "cache": {
+            "input": 333807872,
+            "output": 0
+          },
+          "total": 338047574,
+          "displayValue": 338047574,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 337703721,
+                "output": 343853,
+                "cache": {
+                  "input": 333807872,
+                  "output": 0
+                },
+                "total": 338047574
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-10",
+          "input": 215456515,
+          "output": 247529,
+          "cache": {
+            "input": 212418048,
+            "output": 0
+          },
+          "total": 215704044,
+          "displayValue": 215704044,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 215456515,
+                "output": 247529,
+                "cache": {
+                  "input": 212418048,
+                  "output": 0
+                },
+                "total": 215704044
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-11",
+          "input": 116755970,
+          "output": 202039,
+          "cache": {
+            "input": 113746304,
+            "output": 0
+          },
+          "total": 116958009,
+          "displayValue": 116958009,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 116755970,
+                "output": 202039,
+                "cache": {
+                  "input": 113746304,
+                  "output": 0
+                },
+                "total": 116958009
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-12",
+          "input": 159762721,
+          "output": 169405,
+          "cache": {
+            "input": 157974656,
+            "output": 0
+          },
+          "total": 159932126,
+          "displayValue": 159932126,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 159762721,
+                "output": 169405,
+                "cache": {
+                  "input": 157974656,
+                  "output": 0
+                },
+                "total": 159932126
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-13",
+          "input": 40618492,
+          "output": 29424,
+          "cache": {
+            "input": 39567488,
+            "output": 0
+          },
+          "total": 40647916,
+          "displayValue": 40647916,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 40618492,
+                "output": 29424,
+                "cache": {
+                  "input": 39567488,
+                  "output": 0
+                },
+                "total": 40647916
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-14",
+          "input": 11463125,
+          "output": 13947,
+          "cache": {
+            "input": 10371456,
+            "output": 0
+          },
+          "total": 11477072,
+          "displayValue": 11477072,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 11463125,
+                "output": 13947,
+                "cache": {
+                  "input": 10371456,
+                  "output": 0
+                },
+                "total": 11477072
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "input": 72814089,
+          "output": 64870,
+          "cache": {
+            "input": 71387776,
+            "output": 0
+          },
+          "total": 72878959,
+          "displayValue": 72878959,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 72814089,
+                "output": 64870,
+                "cache": {
+                  "input": 71387776,
+                  "output": 0
+                },
+                "total": 72878959
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-16",
+          "input": 26830695,
+          "output": 22739,
+          "cache": {
+            "input": 25319168,
+            "output": 0
+          },
+          "total": 26853434,
+          "displayValue": 26853434,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 26830695,
+                "output": 22739,
+                "cache": {
+                  "input": 25319168,
+                  "output": 0
+                },
+                "total": 26853434
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "input": 84306841,
+          "output": 94708,
+          "cache": {
+            "input": 82813824,
+            "output": 0
+          },
+          "total": 84401549,
+          "displayValue": 84401549,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 84306841,
+                "output": 94708,
+                "cache": {
+                  "input": 82813824,
+                  "output": 0
+                },
+                "total": 84401549
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-18",
+          "input": 112734724,
+          "output": 112912,
+          "cache": {
+            "input": 110198272,
+            "output": 0
+          },
+          "total": 112847636,
+          "displayValue": 112847636,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 112734724,
+                "output": 112912,
+                "cache": {
+                  "input": 110198272,
+                  "output": 0
+                },
+                "total": 112847636
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "input": 29041515,
+          "output": 35361,
+          "cache": {
+            "input": 26907648,
+            "output": 0
+          },
+          "total": 29076876,
+          "displayValue": 29076876,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 29041515,
+                "output": 35361,
+                "cache": {
+                  "input": 26907648,
+                  "output": 0
+                },
+                "total": 29076876
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "input": 29087898,
+          "output": 25472,
+          "cache": {
+            "input": 26969984,
+            "output": 0
+          },
+          "total": 29113370,
+          "displayValue": 29113370,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 29087898,
+                "output": 25472,
+                "cache": {
+                  "input": 26969984,
+                  "output": 0
+                },
+                "total": 29113370
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-21",
+          "input": 25012095,
+          "output": 26872,
+          "cache": {
+            "input": 23570304,
+            "output": 0
+          },
+          "total": 25038967,
+          "displayValue": 25038967,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 25012095,
+                "output": 26872,
+                "cache": {
+                  "input": 23570304,
+                  "output": 0
+                },
+                "total": 25038967
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-22",
+          "input": 154943137,
+          "output": 167701,
+          "cache": {
+            "input": 151130240,
+            "output": 0
+          },
+          "total": 155110838,
+          "displayValue": 155110838,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 154943137,
+                "output": 167701,
+                "cache": {
+                  "input": 151130240,
+                  "output": 0
+                },
+                "total": 155110838
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-23",
+          "input": 524444122,
+          "output": 513726,
+          "cache": {
+            "input": 518603136,
+            "output": 0
+          },
+          "total": 524957848,
+          "displayValue": 524957848,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 524444122,
+                "output": 513726,
+                "cache": {
+                  "input": 518603136,
+                  "output": 0
+                },
+                "total": 524957848
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "input": 384699877,
+          "output": 306091,
+          "cache": {
+            "input": 379012864,
+            "output": 0
+          },
+          "total": 385005968,
+          "displayValue": 385005968,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 384699877,
+                "output": 306091,
+                "cache": {
+                  "input": 379012864,
+                  "output": 0
+                },
+                "total": 385005968
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-25",
+          "input": 31120851,
+          "output": 27810,
+          "cache": {
+            "input": 28599808,
+            "output": 0
+          },
+          "total": 31148661,
+          "displayValue": 31148661,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 31120851,
+                "output": 27810,
+                "cache": {
+                  "input": 28599808,
+                  "output": 0
+                },
+                "total": 31148661
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-26",
+          "input": 159158640,
+          "output": 109764,
+          "cache": {
+            "input": 155895680,
+            "output": 0
+          },
+          "total": 159268404,
+          "displayValue": 159268404,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 159158640,
+                "output": 109764,
+                "cache": {
+                  "input": 155895680,
+                  "output": 0
+                },
+                "total": 159268404
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-27",
+          "input": 18156662,
+          "output": 15320,
+          "cache": {
+            "input": 16779520,
+            "output": 0
+          },
+          "total": 18171982,
+          "displayValue": 18171982,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 18156662,
+                "output": 15320,
+                "cache": {
+                  "input": 16779520,
+                  "output": 0
+                },
+                "total": 18171982
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "input": 55220066,
+          "output": 75098,
+          "cache": {
+            "input": 51796224,
+            "output": 0
+          },
+          "total": 55295164,
+          "displayValue": 55295164,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 55220066,
+                "output": 75098,
+                "cache": {
+                  "input": 51796224,
+                  "output": 0
+                },
+                "total": 55295164
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-29",
+          "input": 25011666,
+          "output": 43281,
+          "cache": {
+            "input": 21989760,
+            "output": 0
+          },
+          "total": 25054947,
+          "displayValue": 25054947,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 25011666,
+                "output": 43281,
+                "cache": {
+                  "input": 21989760,
+                  "output": 0
+                },
+                "total": 25054947
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-30",
+          "input": 62383640,
+          "output": 104224,
+          "cache": {
+            "input": 59623424,
+            "output": 0
+          },
+          "total": 62487864,
+          "displayValue": 62487864,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 62383640,
+                "output": 104224,
+                "cache": {
+                  "input": 59623424,
+                  "output": 0
+                },
+                "total": 62487864
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "input": 83429392,
+          "output": 114157,
+          "cache": {
+            "input": 80366592,
+            "output": 0
+          },
+          "total": 83543549,
+          "displayValue": 83543549,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 83429392,
+                "output": 114157,
+                "cache": {
+                  "input": 80366592,
+                  "output": 0
+                },
+                "total": 83543549
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "input": 247584057,
+          "output": 260809,
+          "cache": {
+            "input": 242137344,
+            "output": 0
+          },
+          "total": 247844866,
+          "displayValue": 247844866,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 247584057,
+                "output": 260809,
+                "cache": {
+                  "input": 242137344,
+                  "output": 0
+                },
+                "total": 247844866
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "input": 361217434,
+          "output": 398174,
+          "cache": {
+            "input": 356435712,
+            "output": 0
+          },
+          "total": 361615608,
+          "displayValue": 361615608,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 361217434,
+                "output": 398174,
+                "cache": {
+                  "input": 356435712,
+                  "output": 0
+                },
+                "total": 361615608
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "input": 53423532,
+          "output": 65041,
+          "cache": {
+            "input": 52232832,
+            "output": 0
+          },
+          "total": 53488573,
+          "displayValue": 53488573,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 53423532,
+                "output": 65041,
+                "cache": {
+                  "input": 52232832,
+                  "output": 0
+                },
+                "total": 53488573
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-05",
+          "input": 117211557,
+          "output": 111921,
+          "cache": {
+            "input": 115269120,
+            "output": 0
+          },
+          "total": 117323478,
+          "displayValue": 117323478,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 117211557,
+                "output": 111921,
+                "cache": {
+                  "input": 115269120,
+                  "output": 0
+                },
+                "total": 117323478
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "input": 144238101,
+          "output": 146133,
+          "cache": {
+            "input": 142381312,
+            "output": 0
+          },
+          "total": 144384234,
+          "displayValue": 144384234,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 144238101,
+                "output": 146133,
+                "cache": {
+                  "input": 142381312,
+                  "output": 0
+                },
+                "total": 144384234
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "input": 120029400,
+          "output": 118354,
+          "cache": {
+            "input": 117890560,
+            "output": 0
+          },
+          "total": 120147754,
+          "displayValue": 120147754,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 120029400,
+                "output": 118354,
+                "cache": {
+                  "input": 117890560,
+                  "output": 0
+                },
+                "total": 120147754
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "input": 28098236,
+          "output": 43929,
+          "cache": {
+            "input": 27290240,
+            "output": 0
+          },
+          "total": 28142165,
+          "displayValue": 28142165,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 28098236,
+                "output": 43929,
+                "cache": {
+                  "input": 27290240,
+                  "output": 0
+                },
+                "total": 28142165
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "input": 1847470,
+          "output": 2100,
+          "cache": {
+            "input": 1510656,
+            "output": 0
+          },
+          "total": 1849570,
+          "displayValue": 1849570,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 1847470,
+                "output": 2100,
+                "cache": {
+                  "input": 1510656,
+                  "output": 0
+                },
+                "total": 1849570
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "input": 98503796,
+          "output": 90545,
+          "cache": {
+            "input": 96505344,
+            "output": 0
+          },
+          "total": 98594341,
+          "displayValue": 98594341,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 98503796,
+                "output": 90545,
+                "cache": {
+                  "input": 96505344,
+                  "output": 0
+                },
+                "total": 98594341
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "input": 97993435,
+          "output": 134813,
+          "cache": {
+            "input": 95784832,
+            "output": 0
+          },
+          "total": 98128248,
+          "displayValue": 98128248,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 97993435,
+                "output": 134813,
+                "cache": {
+                  "input": 95784832,
+                  "output": 0
+                },
+                "total": 98128248
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "input": 70436396,
+          "output": 85590,
+          "cache": {
+            "input": 68782208,
+            "output": 0
+          },
+          "total": 70521986,
+          "displayValue": 70521986,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 70436396,
+                "output": 85590,
+                "cache": {
+                  "input": 68782208,
+                  "output": 0
+                },
+                "total": 70521986
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "input": 30266155,
+          "output": 37881,
+          "cache": {
+            "input": 28357376,
+            "output": 0
+          },
+          "total": 30304036,
+          "displayValue": 30304036,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 30266155,
+                "output": 37881,
+                "cache": {
+                  "input": 28357376,
+                  "output": 0
+                },
+                "total": 30304036
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-14",
+          "input": 15072750,
+          "output": 10866,
+          "cache": {
+            "input": 13540769,
+            "output": 0
+          },
+          "total": 15083616,
+          "displayValue": 15083616,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 15072750,
+                "output": 10866,
+                "cache": {
+                  "input": 13540769,
+                  "output": 0
+                },
+                "total": 15083616
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "input": 258538601,
+          "output": 2012603,
+          "cache": {
+            "input": 253007991,
+            "output": 0
+          },
+          "total": 260551204,
+          "displayValue": 260551204,
+          "breakdown": [
+            {
+              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
+              "tokens": {
+                "input": 252727173,
+                "output": 2007433,
+                "cache": {
+                  "input": 248257368,
+                  "output": 0
+                },
+                "total": 254734606
+              }
+            },
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 5811428,
+                "output": 5170,
+                "cache": {
+                  "input": 4750623,
+                  "output": 0
+                },
+                "total": 5816598
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "input": 13249374,
+          "output": 47576,
+          "cache": {
+            "input": 12590781,
+            "output": 0
+          },
+          "total": 13296950,
+          "displayValue": 13296950,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 9399233,
+                "output": 12250,
+                "cache": {
+                  "input": 8766653,
+                  "output": 0
+                },
+                "total": 9411483
+              }
+            },
+            {
+              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
+              "tokens": {
+                "input": 3850141,
+                "output": 35326,
+                "cache": {
+                  "input": 3824128,
+                  "output": 0
+                },
+                "total": 3885467
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "input": 96665985,
+          "output": 129888,
+          "cache": {
+            "input": 95172739,
+            "output": 0
+          },
+          "total": 96795873,
+          "displayValue": 96795873,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 96665985,
+                "output": 129888,
+                "cache": {
+                  "input": 95172739,
+                  "output": 0
+                },
+                "total": 96795873
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "input": 16068458,
+          "output": 20721,
+          "cache": {
+            "input": 14467504,
+            "output": 0
+          },
+          "total": 16089179,
+          "displayValue": 16089179,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 16068458,
+                "output": 20721,
+                "cache": {
+                  "input": 14467504,
+                  "output": 0
+                },
+                "total": 16089179
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "input": 15488197,
+          "output": 19545,
+          "cache": {
+            "input": 14456164,
+            "output": 0
+          },
+          "total": 15507742,
+          "displayValue": 15507742,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 15488197,
+                "output": 19545,
+                "cache": {
+                  "input": 14456164,
+                  "output": 0
+                },
+                "total": 15507742
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "input": 9895289,
+          "output": 6387,
+          "cache": {
+            "input": 9241828,
+            "output": 0
+          },
+          "total": 9901676,
+          "displayValue": 9901676,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 9895289,
+                "output": 6387,
+                "cache": {
+                  "input": 9241828,
+                  "output": 0
+                },
+                "total": 9901676
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "input": 72699305,
+          "output": 1307346,
+          "cache": {
+            "input": 70655228,
+            "output": 0
+          },
+          "total": 74006651,
+          "displayValue": 74006651,
+          "breakdown": [
+            {
+              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
+              "tokens": {
+                "input": 65131907,
+                "output": 1287921,
+                "cache": {
+                  "input": 64128384,
+                  "output": 0
+                },
+                "total": 66419828
+              }
+            },
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 7567398,
+                "output": 19425,
+                "cache": {
+                  "input": 6526844,
+                  "output": 0
+                },
+                "total": 7586823
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "input": 180177631,
+          "output": 483214,
+          "cache": {
+            "input": 177910656,
+            "output": 0
+          },
+          "total": 180660845,
+          "displayValue": 180660845,
+          "breakdown": [
+            {
+              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
+              "tokens": {
+                "input": 180177631,
+                "output": 483214,
+                "cache": {
+                  "input": 177910656,
+                  "output": 0
+                },
+                "total": 180660845
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "input": 95281451,
+          "output": 404093,
+          "cache": {
+            "input": 81735470,
+            "output": 0
+          },
+          "total": 95685544,
+          "displayValue": 95685544,
+          "breakdown": [
+            {
+              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
+              "tokens": {
+                "input": 95281451,
+                "output": 404093,
+                "cache": {
+                  "input": 81735470,
+                  "output": 0
+                },
+                "total": 95685544
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "input": 26104468,
+          "output": 157029,
+          "cache": {
+            "input": 25443456,
+            "output": 0
+          },
+          "total": 26261497,
+          "displayValue": 26261497,
+          "breakdown": [
+            {
+              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
+              "tokens": {
+                "input": 22744546,
+                "output": 140517,
+                "cache": {
+                  "input": 22258304,
+                  "output": 0
+                },
+                "total": 22885063
+              }
+            },
+            {
+              "name": "mistral-vibe-relay/mistral-5-0-flash",
+              "tokens": {
+                "input": 3359922,
+                "output": 16512,
+                "cache": {
+                  "input": 3185152,
+                  "output": 0
+                },
+                "total": 3376434
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "input": 303145491,
+          "output": 873287,
+          "cache": {
+            "input": 268511095,
+            "output": 0
+          },
+          "total": 304018778,
+          "displayValue": 304018778,
+          "breakdown": [
+            {
+              "name": "mistral-vibe-relay/mistral-5-0-flash",
+              "tokens": {
+                "input": 204326381,
+                "output": 809633,
+                "cache": {
+                  "input": 179804530,
+                  "output": 0
+                },
+                "total": 205136014
+              }
+            },
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 98819110,
+                "output": 63654,
+                "cache": {
+                  "input": 88706565,
+                  "output": 0
+                },
+                "total": 98882764
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "input": 5104975,
+          "output": 14206,
+          "cache": {
+            "input": 4505999,
+            "output": 0
+          },
+          "total": 5119181,
+          "displayValue": 5119181,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 5104975,
+                "output": 14206,
+                "cache": {
+                  "input": 4505999,
+                  "output": 0
+                },
+                "total": 5119181
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "input": 93274449,
+          "output": 136326,
+          "cache": {
+            "input": 91865523,
+            "output": 0
+          },
+          "total": 93410775,
+          "displayValue": 93410775,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 93274449,
+                "output": 136326,
+                "cache": {
+                  "input": 91865523,
+                  "output": 0
+                },
+                "total": 93410775
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "input": 66260536,
+          "output": 83402,
+          "cache": {
+            "input": 64742716,
+            "output": 0
+          },
+          "total": 66343938,
+          "displayValue": 66343938,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 66260536,
+                "output": 83402,
+                "cache": {
+                  "input": 64742716,
+                  "output": 0
+                },
+                "total": 66343938
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "input": 8437667,
+          "output": 27537,
+          "cache": {
+            "input": 7648302,
+            "output": 0
+          },
+          "total": 8465204,
+          "displayValue": 8465204,
+          "breakdown": [
+            {
+              "name": "gpt-6.1-terra",
+              "tokens": {
+                "input": 8437667,
+                "output": 27537,
+                "cache": {
+                  "input": 7648302,
+                  "output": 0
+                },
+                "total": 8465204
               }
             }
           ]
@@ -21559,13 +23785,13 @@
         "recentMostUsedModel": {
           "name": "deepseek-v4-1-flash-1017",
           "tokens": {
-            "input": 3227497649,
-            "output": 5013787,
+            "input": 3178258587,
+            "output": 4979341,
             "cache": {
-              "input": 3182333440,
+              "input": 3134003072,
               "output": 0
             },
-            "total": 3232511436
+            "total": 3183237928
           }
         },
         "streaks": {
@@ -32980,2133 +35206,6 @@
                   "output": 0
                 },
                 "total": 15137458
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "provider": "nanoclaw",
-      "insights": {
-        "mostUsedModel": {
-          "name": "gpt-6.1-terra",
-          "tokens": {
-            "input": 5395098952,
-            "output": 5985445,
-            "cache": {
-              "input": 5246442661,
-              "output": 0
-            },
-            "total": 5401084397
-          }
-        },
-        "recentMostUsedModel": {
-          "name": "gpt-6.1-terra",
-          "tokens": {
-            "input": 1964528076,
-            "output": 2263048,
-            "cache": {
-              "input": 1908959781,
-              "output": 0
-            },
-            "total": 1966791124
-          }
-        },
-        "streaks": {
-          "longest": 76,
-          "current": 76
-        }
-      },
-      "daily": [
-        {
-          "date": "2026-10-15",
-          "input": 58915010,
-          "output": 432255,
-          "cache": {
-            "input": 55573248,
-            "output": 0
-          },
-          "total": 59347265,
-          "displayValue": 59347265,
-          "breakdown": [
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 58915010,
-                "output": 432255,
-                "cache": {
-                  "input": 55573248,
-                  "output": 0
-                },
-                "total": 59347265
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-16",
-          "input": 116093736,
-          "output": 891396,
-          "cache": {
-            "input": 110680192,
-            "output": 0
-          },
-          "total": 116985132,
-          "displayValue": 116985132,
-          "breakdown": [
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 116093736,
-                "output": 891396,
-                "cache": {
-                  "input": 110680192,
-                  "output": 0
-                },
-                "total": 116985132
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-17",
-          "input": 120818482,
-          "output": 942966,
-          "cache": {
-            "input": 114555648,
-            "output": 0
-          },
-          "total": 121761448,
-          "displayValue": 121761448,
-          "breakdown": [
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 120756415,
-                "output": 942928,
-                "cache": {
-                  "input": 114517120,
-                  "output": 0
-                },
-                "total": 121699343
-              }
-            },
-            {
-              "name": "gpt-6.1-sol",
-              "tokens": {
-                "input": 62067,
-                "output": 38,
-                "cache": {
-                  "input": 38528,
-                  "output": 0
-                },
-                "total": 62105
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-18",
-          "input": 87290677,
-          "output": 487693,
-          "cache": {
-            "input": 78820480,
-            "output": 0
-          },
-          "total": 87778370,
-          "displayValue": 87778370,
-          "breakdown": [
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 77053958,
-                "output": 464547,
-                "cache": {
-                  "input": 68931200,
-                  "output": 0
-                },
-                "total": 77518505
-              }
-            },
-            {
-              "name": "gpt-6.1-sol",
-              "tokens": {
-                "input": 9922141,
-                "output": 22679,
-                "cache": {
-                  "input": 9602816,
-                  "output": 0
-                },
-                "total": 9944820
-              }
-            },
-            {
-              "name": "gpt-reserve",
-              "tokens": {
-                "input": 314578,
-                "output": 467,
-                "cache": {
-                  "input": 286464,
-                  "output": 0
-                },
-                "total": 315045
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-19",
-          "input": 211446066,
-          "output": 1581723,
-          "cache": {
-            "input": 196641664,
-            "output": 0
-          },
-          "total": 213027789,
-          "displayValue": 213027789,
-          "breakdown": [
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 211446066,
-                "output": 1581723,
-                "cache": {
-                  "input": 196641664,
-                  "output": 0
-                },
-                "total": 213027789
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-20",
-          "input": 52457312,
-          "output": 260562,
-          "cache": {
-            "input": 45476480,
-            "output": 0
-          },
-          "total": 52717874,
-          "displayValue": 52717874,
-          "breakdown": [
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 51305830,
-                "output": 257978,
-                "cache": {
-                  "input": 44439552,
-                  "output": 0
-                },
-                "total": 51563808
-              }
-            },
-            {
-              "name": "gpt-6.1-sol",
-              "tokens": {
-                "input": 1151482,
-                "output": 2584,
-                "cache": {
-                  "input": 1036928,
-                  "output": 0
-                },
-                "total": 1154066
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-21",
-          "input": 117767741,
-          "output": 639646,
-          "cache": {
-            "input": 105892608,
-            "output": 0
-          },
-          "total": 118407387,
-          "displayValue": 118407387,
-          "breakdown": [
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 117767741,
-                "output": 639646,
-                "cache": {
-                  "input": 105892608,
-                  "output": 0
-                },
-                "total": 118407387
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-22",
-          "input": 87443985,
-          "output": 377004,
-          "cache": {
-            "input": 75606656,
-            "output": 0
-          },
-          "total": 87820989,
-          "displayValue": 87820989,
-          "breakdown": [
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 87443985,
-                "output": 377004,
-                "cache": {
-                  "input": 75606656,
-                  "output": 0
-                },
-                "total": 87820989
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-23",
-          "input": 62001845,
-          "output": 202174,
-          "cache": {
-            "input": 54856320,
-            "output": 0
-          },
-          "total": 62204019,
-          "displayValue": 62204019,
-          "breakdown": [
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 62001845,
-                "output": 202174,
-                "cache": {
-                  "input": 54856320,
-                  "output": 0
-                },
-                "total": 62204019
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-24",
-          "input": 126988206,
-          "output": 273145,
-          "cache": {
-            "input": 120834944,
-            "output": 0
-          },
-          "total": 127261351,
-          "displayValue": 127261351,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-sol",
-              "tokens": {
-                "input": 91278743,
-                "output": 139295,
-                "cache": {
-                  "input": 88502400,
-                  "output": 0
-                },
-                "total": 91418038
-              }
-            },
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 35709463,
-                "output": 133850,
-                "cache": {
-                  "input": 32332544,
-                  "output": 0
-                },
-                "total": 35843313
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-25",
-          "input": 135084063,
-          "output": 174178,
-          "cache": {
-            "input": 133648256,
-            "output": 0
-          },
-          "total": 135258241,
-          "displayValue": 135258241,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-sol",
-              "tokens": {
-                "input": 135084063,
-                "output": 174178,
-                "cache": {
-                  "input": 133648256,
-                  "output": 0
-                },
-                "total": 135258241
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-26",
-          "input": 189360636,
-          "output": 330325,
-          "cache": {
-            "input": 185138176,
-            "output": 0
-          },
-          "total": 189690961,
-          "displayValue": 189690961,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-sol",
-              "tokens": {
-                "input": 182729275,
-                "output": 313492,
-                "cache": {
-                  "input": 179112064,
-                  "output": 0
-                },
-                "total": 183042767
-              }
-            },
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 5638366,
-                "output": 16046,
-                "cache": {
-                  "input": 5415296,
-                  "output": 0
-                },
-                "total": 5654412
-              }
-            },
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 992995,
-                "output": 787,
-                "cache": {
-                  "input": 610816,
-                  "output": 0
-                },
-                "total": 993782
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-27",
-          "input": 156924240,
-          "output": 302720,
-          "cache": {
-            "input": 151447552,
-            "output": 0
-          },
-          "total": 157226960,
-          "displayValue": 157226960,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 122769642,
-                "output": 257325,
-                "cache": {
-                  "input": 117596544,
-                  "output": 0
-                },
-                "total": 123026967
-              }
-            },
-            {
-              "name": "gpt-6.1-sol",
-              "tokens": {
-                "input": 28979092,
-                "output": 18627,
-                "cache": {
-                  "input": 28883584,
-                  "output": 0
-                },
-                "total": 28997719
-              }
-            },
-            {
-              "name": "gpt-6-luna",
-              "tokens": {
-                "input": 5175506,
-                "output": 26768,
-                "cache": {
-                  "input": 4967424,
-                  "output": 0
-                },
-                "total": 5202274
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-28",
-          "input": 211823263,
-          "output": 144667,
-          "cache": {
-            "input": 204343168,
-            "output": 0
-          },
-          "total": 211967930,
-          "displayValue": 211967930,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 187124535,
-                "output": 133648,
-                "cache": {
-                  "input": 179920000,
-                  "output": 0
-                },
-                "total": 187258183
-              }
-            },
-            {
-              "name": "gpt-6.1-sol",
-              "tokens": {
-                "input": 24698728,
-                "output": 11019,
-                "cache": {
-                  "input": 24423168,
-                  "output": 0
-                },
-                "total": 24709747
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-29",
-          "input": 60343474,
-          "output": 49435,
-          "cache": {
-            "input": 53222144,
-            "output": 0
-          },
-          "total": 60392909,
-          "displayValue": 60392909,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 60343474,
-                "output": 49435,
-                "cache": {
-                  "input": 53222144,
-                  "output": 0
-                },
-                "total": 60392909
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-30",
-          "input": 55359557,
-          "output": 92807,
-          "cache": {
-            "input": 52189568,
-            "output": 0
-          },
-          "total": 55452364,
-          "displayValue": 55452364,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 55359557,
-                "output": 92807,
-                "cache": {
-                  "input": 52189568,
-                  "output": 0
-                },
-                "total": 55452364
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-10-31",
-          "input": 31843566,
-          "output": 50562,
-          "cache": {
-            "input": 29959424,
-            "output": 0
-          },
-          "total": 31894128,
-          "displayValue": 31894128,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 31843566,
-                "output": 50562,
-                "cache": {
-                  "input": 29959424,
-                  "output": 0
-                },
-                "total": 31894128
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-01",
-          "input": 24624192,
-          "output": 23042,
-          "cache": {
-            "input": 22701184,
-            "output": 0
-          },
-          "total": 24647234,
-          "displayValue": 24647234,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 24624192,
-                "output": 23042,
-                "cache": {
-                  "input": 22701184,
-                  "output": 0
-                },
-                "total": 24647234
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-02",
-          "input": 44050570,
-          "output": 71317,
-          "cache": {
-            "input": 41605504,
-            "output": 0
-          },
-          "total": 44121887,
-          "displayValue": 44121887,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 44050570,
-                "output": 71317,
-                "cache": {
-                  "input": 41605504,
-                  "output": 0
-                },
-                "total": 44121887
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-03",
-          "input": 35135204,
-          "output": 60746,
-          "cache": {
-            "input": 33897088,
-            "output": 0
-          },
-          "total": 35195950,
-          "displayValue": 35195950,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 30755007,
-                "output": 53486,
-                "cache": {
-                  "input": 29601280,
-                  "output": 0
-                },
-                "total": 30808493
-              }
-            },
-            {
-              "name": "gpt-6-astra",
-              "tokens": {
-                "input": 4380197,
-                "output": 7260,
-                "cache": {
-                  "input": 4295808,
-                  "output": 0
-                },
-                "total": 4387457
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-04",
-          "input": 12384863,
-          "output": 18453,
-          "cache": {
-            "input": 11196544,
-            "output": 0
-          },
-          "total": 12403316,
-          "displayValue": 12403316,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 12384863,
-                "output": 18453,
-                "cache": {
-                  "input": 11196544,
-                  "output": 0
-                },
-                "total": 12403316
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-05",
-          "input": 30443376,
-          "output": 54120,
-          "cache": {
-            "input": 29245312,
-            "output": 0
-          },
-          "total": 30497496,
-          "displayValue": 30497496,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 30443376,
-                "output": 54120,
-                "cache": {
-                  "input": 29245312,
-                  "output": 0
-                },
-                "total": 30497496
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-06",
-          "input": 17435553,
-          "output": 26669,
-          "cache": {
-            "input": 16134784,
-            "output": 0
-          },
-          "total": 17462222,
-          "displayValue": 17462222,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 17435553,
-                "output": 26669,
-                "cache": {
-                  "input": 16134784,
-                  "output": 0
-                },
-                "total": 17462222
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-07",
-          "input": 44227842,
-          "output": 70387,
-          "cache": {
-            "input": 43008000,
-            "output": 0
-          },
-          "total": 44298229,
-          "displayValue": 44298229,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 44227842,
-                "output": 70387,
-                "cache": {
-                  "input": 43008000,
-                  "output": 0
-                },
-                "total": 44298229
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-08",
-          "input": 153872282,
-          "output": 172437,
-          "cache": {
-            "input": 151631744,
-            "output": 0
-          },
-          "total": 154044719,
-          "displayValue": 154044719,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 153872282,
-                "output": 172437,
-                "cache": {
-                  "input": 151631744,
-                  "output": 0
-                },
-                "total": 154044719
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-09",
-          "input": 337703721,
-          "output": 343853,
-          "cache": {
-            "input": 333807872,
-            "output": 0
-          },
-          "total": 338047574,
-          "displayValue": 338047574,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 337703721,
-                "output": 343853,
-                "cache": {
-                  "input": 333807872,
-                  "output": 0
-                },
-                "total": 338047574
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-10",
-          "input": 215456515,
-          "output": 247529,
-          "cache": {
-            "input": 212418048,
-            "output": 0
-          },
-          "total": 215704044,
-          "displayValue": 215704044,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 215456515,
-                "output": 247529,
-                "cache": {
-                  "input": 212418048,
-                  "output": 0
-                },
-                "total": 215704044
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-11",
-          "input": 116755970,
-          "output": 202039,
-          "cache": {
-            "input": 113746304,
-            "output": 0
-          },
-          "total": 116958009,
-          "displayValue": 116958009,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 116755970,
-                "output": 202039,
-                "cache": {
-                  "input": 113746304,
-                  "output": 0
-                },
-                "total": 116958009
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-12",
-          "input": 159762721,
-          "output": 169405,
-          "cache": {
-            "input": 157974656,
-            "output": 0
-          },
-          "total": 159932126,
-          "displayValue": 159932126,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 159762721,
-                "output": 169405,
-                "cache": {
-                  "input": 157974656,
-                  "output": 0
-                },
-                "total": 159932126
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-13",
-          "input": 40618492,
-          "output": 29424,
-          "cache": {
-            "input": 39567488,
-            "output": 0
-          },
-          "total": 40647916,
-          "displayValue": 40647916,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 40618492,
-                "output": 29424,
-                "cache": {
-                  "input": 39567488,
-                  "output": 0
-                },
-                "total": 40647916
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-14",
-          "input": 11463125,
-          "output": 13947,
-          "cache": {
-            "input": 10371456,
-            "output": 0
-          },
-          "total": 11477072,
-          "displayValue": 11477072,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 11463125,
-                "output": 13947,
-                "cache": {
-                  "input": 10371456,
-                  "output": 0
-                },
-                "total": 11477072
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-15",
-          "input": 72814089,
-          "output": 64870,
-          "cache": {
-            "input": 71387776,
-            "output": 0
-          },
-          "total": 72878959,
-          "displayValue": 72878959,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 72814089,
-                "output": 64870,
-                "cache": {
-                  "input": 71387776,
-                  "output": 0
-                },
-                "total": 72878959
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-16",
-          "input": 26830695,
-          "output": 22739,
-          "cache": {
-            "input": 25319168,
-            "output": 0
-          },
-          "total": 26853434,
-          "displayValue": 26853434,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 26830695,
-                "output": 22739,
-                "cache": {
-                  "input": 25319168,
-                  "output": 0
-                },
-                "total": 26853434
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-17",
-          "input": 84306841,
-          "output": 94708,
-          "cache": {
-            "input": 82813824,
-            "output": 0
-          },
-          "total": 84401549,
-          "displayValue": 84401549,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 84306841,
-                "output": 94708,
-                "cache": {
-                  "input": 82813824,
-                  "output": 0
-                },
-                "total": 84401549
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-18",
-          "input": 112734724,
-          "output": 112912,
-          "cache": {
-            "input": 110198272,
-            "output": 0
-          },
-          "total": 112847636,
-          "displayValue": 112847636,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 112734724,
-                "output": 112912,
-                "cache": {
-                  "input": 110198272,
-                  "output": 0
-                },
-                "total": 112847636
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-19",
-          "input": 29041515,
-          "output": 35361,
-          "cache": {
-            "input": 26907648,
-            "output": 0
-          },
-          "total": 29076876,
-          "displayValue": 29076876,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 29041515,
-                "output": 35361,
-                "cache": {
-                  "input": 26907648,
-                  "output": 0
-                },
-                "total": 29076876
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-20",
-          "input": 29087898,
-          "output": 25472,
-          "cache": {
-            "input": 26969984,
-            "output": 0
-          },
-          "total": 29113370,
-          "displayValue": 29113370,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 29087898,
-                "output": 25472,
-                "cache": {
-                  "input": 26969984,
-                  "output": 0
-                },
-                "total": 29113370
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-21",
-          "input": 25012095,
-          "output": 26872,
-          "cache": {
-            "input": 23570304,
-            "output": 0
-          },
-          "total": 25038967,
-          "displayValue": 25038967,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 25012095,
-                "output": 26872,
-                "cache": {
-                  "input": 23570304,
-                  "output": 0
-                },
-                "total": 25038967
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-22",
-          "input": 154943137,
-          "output": 167701,
-          "cache": {
-            "input": 151130240,
-            "output": 0
-          },
-          "total": 155110838,
-          "displayValue": 155110838,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 154943137,
-                "output": 167701,
-                "cache": {
-                  "input": 151130240,
-                  "output": 0
-                },
-                "total": 155110838
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-23",
-          "input": 524444122,
-          "output": 513726,
-          "cache": {
-            "input": 518603136,
-            "output": 0
-          },
-          "total": 524957848,
-          "displayValue": 524957848,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 524444122,
-                "output": 513726,
-                "cache": {
-                  "input": 518603136,
-                  "output": 0
-                },
-                "total": 524957848
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-24",
-          "input": 384699877,
-          "output": 306091,
-          "cache": {
-            "input": 379012864,
-            "output": 0
-          },
-          "total": 385005968,
-          "displayValue": 385005968,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 384699877,
-                "output": 306091,
-                "cache": {
-                  "input": 379012864,
-                  "output": 0
-                },
-                "total": 385005968
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-25",
-          "input": 31120851,
-          "output": 27810,
-          "cache": {
-            "input": 28599808,
-            "output": 0
-          },
-          "total": 31148661,
-          "displayValue": 31148661,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 31120851,
-                "output": 27810,
-                "cache": {
-                  "input": 28599808,
-                  "output": 0
-                },
-                "total": 31148661
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-26",
-          "input": 159158640,
-          "output": 109764,
-          "cache": {
-            "input": 155895680,
-            "output": 0
-          },
-          "total": 159268404,
-          "displayValue": 159268404,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 159158640,
-                "output": 109764,
-                "cache": {
-                  "input": 155895680,
-                  "output": 0
-                },
-                "total": 159268404
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-27",
-          "input": 18156662,
-          "output": 15320,
-          "cache": {
-            "input": 16779520,
-            "output": 0
-          },
-          "total": 18171982,
-          "displayValue": 18171982,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 18156662,
-                "output": 15320,
-                "cache": {
-                  "input": 16779520,
-                  "output": 0
-                },
-                "total": 18171982
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-28",
-          "input": 55220066,
-          "output": 75098,
-          "cache": {
-            "input": 51796224,
-            "output": 0
-          },
-          "total": 55295164,
-          "displayValue": 55295164,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 55220066,
-                "output": 75098,
-                "cache": {
-                  "input": 51796224,
-                  "output": 0
-                },
-                "total": 55295164
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-29",
-          "input": 25011666,
-          "output": 43281,
-          "cache": {
-            "input": 21989760,
-            "output": 0
-          },
-          "total": 25054947,
-          "displayValue": 25054947,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 25011666,
-                "output": 43281,
-                "cache": {
-                  "input": 21989760,
-                  "output": 0
-                },
-                "total": 25054947
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-11-30",
-          "input": 62383640,
-          "output": 104224,
-          "cache": {
-            "input": 59623424,
-            "output": 0
-          },
-          "total": 62487864,
-          "displayValue": 62487864,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 62383640,
-                "output": 104224,
-                "cache": {
-                  "input": 59623424,
-                  "output": 0
-                },
-                "total": 62487864
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-01",
-          "input": 83429392,
-          "output": 114157,
-          "cache": {
-            "input": 80366592,
-            "output": 0
-          },
-          "total": 83543549,
-          "displayValue": 83543549,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 83429392,
-                "output": 114157,
-                "cache": {
-                  "input": 80366592,
-                  "output": 0
-                },
-                "total": 83543549
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-02",
-          "input": 247584057,
-          "output": 260809,
-          "cache": {
-            "input": 242137344,
-            "output": 0
-          },
-          "total": 247844866,
-          "displayValue": 247844866,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 247584057,
-                "output": 260809,
-                "cache": {
-                  "input": 242137344,
-                  "output": 0
-                },
-                "total": 247844866
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-03",
-          "input": 361217434,
-          "output": 398174,
-          "cache": {
-            "input": 356435712,
-            "output": 0
-          },
-          "total": 361615608,
-          "displayValue": 361615608,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 361217434,
-                "output": 398174,
-                "cache": {
-                  "input": 356435712,
-                  "output": 0
-                },
-                "total": 361615608
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-04",
-          "input": 53423532,
-          "output": 65041,
-          "cache": {
-            "input": 52232832,
-            "output": 0
-          },
-          "total": 53488573,
-          "displayValue": 53488573,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 53423532,
-                "output": 65041,
-                "cache": {
-                  "input": 52232832,
-                  "output": 0
-                },
-                "total": 53488573
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-05",
-          "input": 117211557,
-          "output": 111921,
-          "cache": {
-            "input": 115269120,
-            "output": 0
-          },
-          "total": 117323478,
-          "displayValue": 117323478,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 117211557,
-                "output": 111921,
-                "cache": {
-                  "input": 115269120,
-                  "output": 0
-                },
-                "total": 117323478
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-06",
-          "input": 144238101,
-          "output": 146133,
-          "cache": {
-            "input": 142381312,
-            "output": 0
-          },
-          "total": 144384234,
-          "displayValue": 144384234,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 144238101,
-                "output": 146133,
-                "cache": {
-                  "input": 142381312,
-                  "output": 0
-                },
-                "total": 144384234
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-07",
-          "input": 120029400,
-          "output": 118354,
-          "cache": {
-            "input": 117890560,
-            "output": 0
-          },
-          "total": 120147754,
-          "displayValue": 120147754,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 120029400,
-                "output": 118354,
-                "cache": {
-                  "input": 117890560,
-                  "output": 0
-                },
-                "total": 120147754
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-08",
-          "input": 28098236,
-          "output": 43929,
-          "cache": {
-            "input": 27290240,
-            "output": 0
-          },
-          "total": 28142165,
-          "displayValue": 28142165,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 28098236,
-                "output": 43929,
-                "cache": {
-                  "input": 27290240,
-                  "output": 0
-                },
-                "total": 28142165
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-09",
-          "input": 1847470,
-          "output": 2100,
-          "cache": {
-            "input": 1510656,
-            "output": 0
-          },
-          "total": 1849570,
-          "displayValue": 1849570,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 1847470,
-                "output": 2100,
-                "cache": {
-                  "input": 1510656,
-                  "output": 0
-                },
-                "total": 1849570
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-10",
-          "input": 98503796,
-          "output": 90545,
-          "cache": {
-            "input": 96505344,
-            "output": 0
-          },
-          "total": 98594341,
-          "displayValue": 98594341,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 98503796,
-                "output": 90545,
-                "cache": {
-                  "input": 96505344,
-                  "output": 0
-                },
-                "total": 98594341
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-11",
-          "input": 97993435,
-          "output": 134813,
-          "cache": {
-            "input": 95784832,
-            "output": 0
-          },
-          "total": 98128248,
-          "displayValue": 98128248,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 97993435,
-                "output": 134813,
-                "cache": {
-                  "input": 95784832,
-                  "output": 0
-                },
-                "total": 98128248
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "input": 70436396,
-          "output": 85590,
-          "cache": {
-            "input": 68782208,
-            "output": 0
-          },
-          "total": 70521986,
-          "displayValue": 70521986,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 70436396,
-                "output": 85590,
-                "cache": {
-                  "input": 68782208,
-                  "output": 0
-                },
-                "total": 70521986
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-13",
-          "input": 30266155,
-          "output": 37881,
-          "cache": {
-            "input": 28357376,
-            "output": 0
-          },
-          "total": 30304036,
-          "displayValue": 30304036,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 30266155,
-                "output": 37881,
-                "cache": {
-                  "input": 28357376,
-                  "output": 0
-                },
-                "total": 30304036
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-14",
-          "input": 15072750,
-          "output": 10866,
-          "cache": {
-            "input": 13540769,
-            "output": 0
-          },
-          "total": 15083616,
-          "displayValue": 15083616,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 15072750,
-                "output": 10866,
-                "cache": {
-                  "input": 13540769,
-                  "output": 0
-                },
-                "total": 15083616
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-15",
-          "input": 258538601,
-          "output": 2012603,
-          "cache": {
-            "input": 253007991,
-            "output": 0
-          },
-          "total": 260551204,
-          "displayValue": 260551204,
-          "breakdown": [
-            {
-              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
-              "tokens": {
-                "input": 252727173,
-                "output": 2007433,
-                "cache": {
-                  "input": 248257368,
-                  "output": 0
-                },
-                "total": 254734606
-              }
-            },
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 5811428,
-                "output": 5170,
-                "cache": {
-                  "input": 4750623,
-                  "output": 0
-                },
-                "total": 5816598
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "input": 13249374,
-          "output": 47576,
-          "cache": {
-            "input": 12590781,
-            "output": 0
-          },
-          "total": 13296950,
-          "displayValue": 13296950,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 9399233,
-                "output": 12250,
-                "cache": {
-                  "input": 8766653,
-                  "output": 0
-                },
-                "total": 9411483
-              }
-            },
-            {
-              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
-              "tokens": {
-                "input": 3850141,
-                "output": 35326,
-                "cache": {
-                  "input": 3824128,
-                  "output": 0
-                },
-                "total": 3885467
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "input": 96665985,
-          "output": 129888,
-          "cache": {
-            "input": 95172739,
-            "output": 0
-          },
-          "total": 96795873,
-          "displayValue": 96795873,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 96665985,
-                "output": 129888,
-                "cache": {
-                  "input": 95172739,
-                  "output": 0
-                },
-                "total": 96795873
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-18",
-          "input": 16068458,
-          "output": 20721,
-          "cache": {
-            "input": 14467504,
-            "output": 0
-          },
-          "total": 16089179,
-          "displayValue": 16089179,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 16068458,
-                "output": 20721,
-                "cache": {
-                  "input": 14467504,
-                  "output": 0
-                },
-                "total": 16089179
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "input": 15488197,
-          "output": 19545,
-          "cache": {
-            "input": 14456164,
-            "output": 0
-          },
-          "total": 15507742,
-          "displayValue": 15507742,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 15488197,
-                "output": 19545,
-                "cache": {
-                  "input": 14456164,
-                  "output": 0
-                },
-                "total": 15507742
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-20",
-          "input": 9895289,
-          "output": 6387,
-          "cache": {
-            "input": 9241828,
-            "output": 0
-          },
-          "total": 9901676,
-          "displayValue": 9901676,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 9895289,
-                "output": 6387,
-                "cache": {
-                  "input": 9241828,
-                  "output": 0
-                },
-                "total": 9901676
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-21",
-          "input": 72699305,
-          "output": 1307346,
-          "cache": {
-            "input": 70655228,
-            "output": 0
-          },
-          "total": 74006651,
-          "displayValue": 74006651,
-          "breakdown": [
-            {
-              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
-              "tokens": {
-                "input": 65131907,
-                "output": 1287921,
-                "cache": {
-                  "input": 64128384,
-                  "output": 0
-                },
-                "total": 66419828
-              }
-            },
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 7567398,
-                "output": 19425,
-                "cache": {
-                  "input": 6526844,
-                  "output": 0
-                },
-                "total": 7586823
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-22",
-          "input": 180177631,
-          "output": 483214,
-          "cache": {
-            "input": 177910656,
-            "output": 0
-          },
-          "total": 180660845,
-          "displayValue": 180660845,
-          "breakdown": [
-            {
-              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
-              "tokens": {
-                "input": 180177631,
-                "output": 483214,
-                "cache": {
-                  "input": 177910656,
-                  "output": 0
-                },
-                "total": 180660845
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "input": 95281451,
-          "output": 404093,
-          "cache": {
-            "input": 81735470,
-            "output": 0
-          },
-          "total": 95685544,
-          "displayValue": 95685544,
-          "breakdown": [
-            {
-              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
-              "tokens": {
-                "input": 95281451,
-                "output": 404093,
-                "cache": {
-                  "input": 81735470,
-                  "output": 0
-                },
-                "total": 95685544
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-24",
-          "input": 26104468,
-          "output": 157029,
-          "cache": {
-            "input": 25443456,
-            "output": 0
-          },
-          "total": 26261497,
-          "displayValue": 26261497,
-          "breakdown": [
-            {
-              "name": "mistral-vibe-relay/deepseek-v4-1-flash-1017",
-              "tokens": {
-                "input": 22744546,
-                "output": 140517,
-                "cache": {
-                  "input": 22258304,
-                  "output": 0
-                },
-                "total": 22885063
-              }
-            },
-            {
-              "name": "mistral-vibe-relay/mistral-5-0-flash",
-              "tokens": {
-                "input": 3359922,
-                "output": 16512,
-                "cache": {
-                  "input": 3185152,
-                  "output": 0
-                },
-                "total": 3376434
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-25",
-          "input": 303145491,
-          "output": 873287,
-          "cache": {
-            "input": 268511095,
-            "output": 0
-          },
-          "total": 304018778,
-          "displayValue": 304018778,
-          "breakdown": [
-            {
-              "name": "mistral-vibe-relay/mistral-5-0-flash",
-              "tokens": {
-                "input": 204326381,
-                "output": 809633,
-                "cache": {
-                  "input": 179804530,
-                  "output": 0
-                },
-                "total": 205136014
-              }
-            },
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 98819110,
-                "output": 63654,
-                "cache": {
-                  "input": 88706565,
-                  "output": 0
-                },
-                "total": 98882764
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-26",
-          "input": 5104975,
-          "output": 14206,
-          "cache": {
-            "input": 4505999,
-            "output": 0
-          },
-          "total": 5119181,
-          "displayValue": 5119181,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 5104975,
-                "output": 14206,
-                "cache": {
-                  "input": 4505999,
-                  "output": 0
-                },
-                "total": 5119181
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-27",
-          "input": 93274449,
-          "output": 136326,
-          "cache": {
-            "input": 91865523,
-            "output": 0
-          },
-          "total": 93410775,
-          "displayValue": 93410775,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 93274449,
-                "output": 136326,
-                "cache": {
-                  "input": 91865523,
-                  "output": 0
-                },
-                "total": 93410775
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-28",
-          "input": 66260536,
-          "output": 83402,
-          "cache": {
-            "input": 64742716,
-            "output": 0
-          },
-          "total": 66343938,
-          "displayValue": 66343938,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 66260536,
-                "output": 83402,
-                "cache": {
-                  "input": 64742716,
-                  "output": 0
-                },
-                "total": 66343938
-              }
-            }
-          ]
-        },
-        {
-          "date": "2026-12-29",
-          "input": 8437667,
-          "output": 27537,
-          "cache": {
-            "input": 7648302,
-            "output": 0
-          },
-          "total": 8465204,
-          "displayValue": 8465204,
-          "breakdown": [
-            {
-              "name": "gpt-6.1-terra",
-              "tokens": {
-                "input": 8437667,
-                "output": 27537,
-                "cache": {
-                  "input": 7648302,
-                  "output": 0
-                },
-                "total": 8465204
               }
             }
           ]
